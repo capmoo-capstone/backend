@@ -19,10 +19,6 @@ import type {
   TxClient,
 } from './notification.type';
 import {
-  notificationEmailTransport,
-  type EmailDeliveryDraft,
-} from '../email/email.service';
-import {
   publishPendingNotificationOutbox,
   publishPersistedNotifications,
   queueNotificationOutboxEvent,
@@ -35,20 +31,6 @@ const isUniqueConstraintError = (error: unknown) =>
     'code' in error &&
     (error as { code?: string }).code === 'P2002'
   );
-
-export const normalizePriorityRank = (priority: NotificationPriority) => {
-  switch (priority) {
-    case NotificationPriority.CRITICAL:
-      return 0;
-    case NotificationPriority.HIGH:
-      return 1;
-    case NotificationPriority.MEDIUM:
-      return 2;
-    case NotificationPriority.LOW:
-    default:
-      return 3;
-  }
-};
 
 const toNullableJsonInput = (
   value?: Record<string, unknown> | null
@@ -136,67 +118,6 @@ export const getProjectContext = async (tx: TxClient, projectId: string) => {
   }
 
   return project;
-};
-
-export const queueEmailDelivery = async (
-  tx: TxClient,
-  draft: EmailDeliveryDraft
-) => {
-  if (draft.dedupeKey) {
-    const existing = await tx.notificationDelivery.findFirst({
-      where: {
-        user_id: draft.userId,
-        channel: draft.channel,
-        dedupe_key: draft.dedupeKey,
-      },
-      select: { id: true },
-    });
-
-    if (existing) {
-      return existing;
-    }
-  }
-
-  const result = await notificationEmailTransport.queue(draft);
-
-  try {
-    if (result.notificationDeliveryId) {
-      return await tx.notificationDelivery.update({
-        where: { id: result.notificationDeliveryId },
-        data: { notification_id: draft.notificationId ?? null },
-      });
-    }
-
-    return await tx.notificationDelivery.create({
-      data: {
-        notification_id: draft.notificationId ?? null,
-        user_id: draft.userId,
-        recipient_email: draft.recipientEmail || '',
-        channel: draft.channel,
-        email_type: draft.emailKind ?? 'NOTIFICATION',
-        subject: draft.subject,
-        body: draft.body,
-        dedupe_key: draft.dedupeKey ?? null,
-        status: result.status,
-        status_at: result.sentAt ?? new Date(),
-        provider_message_id: result.providerMessageId ?? null,
-        error_message: result.errorMessage ?? null,
-        sent_at: result.sentAt ?? null,
-      },
-    });
-  } catch (error) {
-    if (!draft.dedupeKey || !isUniqueConstraintError(error)) {
-      throw error;
-    }
-
-    return tx.notificationDelivery.findFirst({
-      where: {
-        user_id: draft.userId,
-        channel: draft.channel,
-        dedupe_key: draft.dedupeKey,
-      },
-    });
-  }
 };
 
 const upsertInAppNotification = async (

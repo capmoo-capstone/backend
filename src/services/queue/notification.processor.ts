@@ -1,4 +1,4 @@
-import { publishPendingNotificationOutbox } from '../notification/notification-send.service';
+import { publishPendingNotificationOutbox } from '../notification/notification-outbox.service';
 import { deleteExpiredNotifications } from '../notification/notification-read.service';
 import type { NotificationQueueJob } from './notification.queue';
 

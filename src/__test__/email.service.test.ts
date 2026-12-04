@@ -10,9 +10,7 @@ import { sendTrackedEmail } from '../services/email/email-transport.service';
 import {
   buildContractCommitteeReminderEmail,
   notificationEmailTransport,
-  sendContractCommitteeReminderEmail,
   sendDailySummaryEmailsToOptedInUsers,
-  sendHelloTestEmail,
   getVendorEmailPreviewForProject,
   sendRegistrationApprovedEmail,
   sendRegistrationPendingEmail,
@@ -91,43 +89,6 @@ describe('notification-email.service', () => {
     vi.unstubAllGlobals();
   });
 
-  it('sends a test email with the explicit recipient', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
-    vi.stubGlobal('fetch', fetchMock);
-
-    await sendHelloTestEmail('person@example.com');
-
-    expect(fetchMock).toHaveBeenCalledWith(
-      'https://api.resend.com/emails',
-      expect.objectContaining({
-        method: 'POST',
-        headers: expect.objectContaining({
-          Authorization: 'Bearer re_test',
-          'Content-Type': 'application/json',
-        }),
-      })
-    );
-
-    expect(getSentPayload(fetchMock)).toEqual({
-      from: 'NexusProcure <onboarding@resend.dev>',
-      to: ['person@example.com'],
-      subject: 'NexusProcure test email',
-      text: 'hello test email',
-      tags: [
-        {
-          name: 'notification_delivery_id',
-          value: 'notification-delivery-1',
-        },
-      ],
-    });
-  });
-
-  it('requires an explicit recipient for test email', async () => {
-    await expect(sendHelloTestEmail()).rejects.toThrow(
-      'A recipient email is required'
-    );
-  });
-
   it('renders the approved registration email with the login URL', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true });
     vi.stubGlobal('fetch', fetchMock);
@@ -194,50 +155,6 @@ describe('notification-email.service', () => {
     expect(content.text).toContain('เรียน กรรมการตรวจรับ');
     expect(content.text).not.toContain('เรียน กรรมการตรวจรับ,');
     expect(content.html).toContain('<p>เรียน กรรมการตรวจรับ</p>');
-  });
-
-  it('sends the contract committee reminder email through Resend', async () => {
-    const fetchMock = vi.fn().mockResolvedValue({ ok: true });
-    vi.stubGlobal('fetch', fetchMock);
-
-    await sendContractCommitteeReminderEmail({
-      recipientEmail: 'committee@example.com',
-      recipientName: 'Committee Member',
-      projectTitle: 'Project Alpha',
-      inspectionDate: new Date('2026-08-31T00:00:00.000Z'),
-      remainingDays: 5,
-    });
-
-    const payload = getSentPayload(fetchMock);
-    expect(payload.to).toEqual(['committee@example.com']);
-    expect(payload.subject).toContain('5');
-    expect(payload.subject).toContain('Project Alpha');
-    expect(payload.text).toContain('Committee Member');
-    expect(payload.html).toContain('Committee Member');
-    expectBusinessFooter(payload);
-  });
-
-  it('does not resend a deduplicated reminder after its delivery status changes', async () => {
-    const fetchMock = vi.fn();
-    vi.stubGlobal('fetch', fetchMock);
-    prismaMock.notificationDelivery.findFirst.mockResolvedValueOnce({
-      id: 'existing-delivery',
-      provider_message_id: 'resend-existing',
-      status: NotificationDeliveryStatus.DELIVERED,
-    } as any);
-
-    await sendContractCommitteeReminderEmail({
-      recipientEmail: 'committee@example.com',
-      projectTitle: 'Project Alpha',
-      inspectionDate: new Date('2026-08-31T00:00:00.000Z'),
-      remainingDays: 5,
-    });
-
-    const where = prismaMock.notificationDelivery.findFirst.mock.calls[0][0]
-      .where as Record<string, unknown>;
-    expect(where).not.toHaveProperty('status');
-    expect(fetchMock).not.toHaveBeenCalled();
-    expect(prismaMock.notificationDelivery.create).not.toHaveBeenCalled();
   });
 
   it('uses the database reservation winner when concurrent sends race without a user id', async () => {
@@ -650,15 +567,17 @@ describe('notification-email.service', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
 
-    await sendHelloTestEmail('test@chula.ac.th');
+    await sendRegistrationPendingEmail({
+      fullName: 'Test User',
+      email: 'test@chula.ac.th',
+    });
 
     expect(prismaMock.notificationDelivery.create).toHaveBeenCalledWith(
       expect.objectContaining({
         data: expect.objectContaining({
           recipient_email: 'test@chula.ac.th',
-          email_type: 'TEST',
+          email_type: 'REGISTRATION_PENDING',
           status: NotificationDeliveryStatus.PENDING,
-          subject: 'NexusProcure test email',
         }),
       })
     );
@@ -685,9 +604,12 @@ describe('notification-email.service', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
 
-    await expect(sendHelloTestEmail('unverified@chula.ac.th')).rejects.toThrow(
-      'Domain not verified'
-    );
+    await expect(
+      sendRegistrationPendingEmail({
+        fullName: 'Test User',
+        email: 'unverified@chula.ac.th',
+      })
+    ).rejects.toThrow('Domain not verified');
 
     expect(prismaMock.notificationDelivery.updateMany).toHaveBeenCalledWith(
       expect.objectContaining({

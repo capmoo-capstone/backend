@@ -1,11 +1,9 @@
 import { formatBangkokDate } from '../../../utils/date';
 import {
-  EmailKind,
   type BusinessEmailContent,
   type ContractCommitteeReminderEmailInput,
 } from '../email.type';
 import { escapeHtml, withBusinessEmailClosing } from '../email-layout';
-import { sendBusinessEmail } from '../email-shared';
 
 export type { ContractCommitteeReminderEmailInput };
 
@@ -35,15 +33,5 @@ export const buildContractCommitteeReminderEmail = (
       `<p>วันที่ตรวจรับ: ${escapeHtml(inspectionDateLabel)}<br />เหลือเวลาอีก <strong>${input.remainingDays}</strong> วัน</p>`,
       '<p>กรุณาเตรียมการตรวจรับและดำเนินการตามขั้นตอนที่เกี่ยวข้องให้เรียบร้อย</p>',
     ].join('\n'),
-  });
-};
-
-export const sendContractCommitteeReminderEmail = async (
-  input: ContractCommitteeReminderEmailInput
-) => {
-  const content = buildContractCommitteeReminderEmail(input);
-  await sendBusinessEmail(input.recipientEmail, content, {
-    kind: EmailKind.COMMITTEE_REMINDER,
-    dedupeKey: `contract-committee-${input.projectTitle}-${input.recipientEmail}-${input.remainingDays}`,
   });
 };

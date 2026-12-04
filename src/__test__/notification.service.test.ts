@@ -1,17 +1,13 @@
-import { NotificationChannel, NotificationPriority } from '@prisma/client';
+import { NotificationPriority } from '@prisma/client';
 import { describe, expect, it, vi } from 'vitest';
-import {
-  dispatchNotification,
-  queueEmailDelivery,
-  wholeDayDiff,
-} from '../services/notification/notification-send.service';
+import { dispatchNotification } from '../services/notification/notification-send.service';
+import { wholeDayDiff } from '../utils/date';
 import {
   deleteExpiredNotifications,
   listNotifications,
   markNotificationRead,
 } from '../services/notification/notification-read.service';
 import { processNotificationQueueJob } from '../services/queue/notification.processor';
-import { notificationEmailTransport } from '../services/email/email.service';
 import { notifyDelegationStarted } from '../services/notification/notification-events.service';
 import { prismaMock, txMock } from '../test/prisma-mock';
 import type { AuthPayload } from '../services/auth/auth.type';
@@ -125,42 +121,6 @@ describe('notification date handling', () => {
         }),
       })
     );
-  });
-
-  it('returns the existing delivery row when a delivery dedupe conflict occurs', async () => {
-    vi.spyOn(notificationEmailTransport, 'queue').mockResolvedValueOnce({
-      status: 'PENDING' as any,
-      sentAt: null,
-      errorMessage: null,
-    });
-    txMock.notificationDelivery.findFirst
-      .mockResolvedValueOnce(null)
-      .mockResolvedValueOnce({
-        id: 'delivery-1',
-        user_id: user.id,
-        channel: NotificationChannel.EMAIL_IMMEDIATE,
-        dedupe_key: 'email:project-1:user-1',
-      });
-    txMock.notificationDelivery.create.mockRejectedValueOnce({ code: 'P2002' });
-
-    const result = await queueEmailDelivery(txMock, {
-      userId: user.id,
-      channel: NotificationChannel.EMAIL_IMMEDIATE,
-      subject: 'Subject',
-      body: 'Body',
-      dedupeKey: 'email:project-1:user-1',
-    });
-
-    const initialDedupeWhere = txMock.notificationDelivery.findFirst.mock
-      .calls[0][0].where as Record<string, unknown>;
-    expect(initialDedupeWhere).not.toHaveProperty('status');
-
-    expect(result).toEqual(
-      expect.objectContaining({
-        id: 'delivery-1',
-      })
-    );
-    expect(txMock.notificationDelivery.create).toHaveBeenCalledOnce();
   });
 
   it('publishes a realtime update when a notification is marked as read', async () => {

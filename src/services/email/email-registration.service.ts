@@ -54,18 +54,6 @@ const buildRegistrationApprovedEmailContent = (
   });
 };
 
-export const sendHelloTestEmail = async (to?: string | null) => {
-  const recipient = to?.trim() || '';
-  await sendBusinessEmail(
-    recipient,
-    {
-      subject: 'NexusProcure test email',
-      text: 'hello test email',
-    },
-    { kind: EmailKind.TEST }
-  );
-};
-
 export const sendRegistrationPendingEmail = async (
   recipient: EmailRecipient
 ) => {

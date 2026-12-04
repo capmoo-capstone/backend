@@ -31,9 +31,3 @@ export const getRedisSubscriber = () => {
   });
   return subscriberClient;
 };
-
-export const closeRedisClients = async () => {
-  await Promise.allSettled([publisherClient?.quit(), subscriberClient?.quit()]);
-  publisherClient = null;
-  subscriberClient = null;
-};
