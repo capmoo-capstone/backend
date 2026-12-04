@@ -239,3 +239,15 @@ export const formatBangkokOffset = (date: Date): string => {
     3
   )}+07:00`;
 };
+
+export const wholeDayDiff = (targetDate: Date, now: Date) => {
+  const nowParts = toBangkokParts(now);
+  const targetParts = toBangkokParts(targetDate);
+  const start = Date.UTC(nowParts.year, nowParts.month - 1, nowParts.day);
+  const target = Date.UTC(
+    targetParts.year,
+    targetParts.month - 1,
+    targetParts.day
+  );
+  return Math.round((target - start) / (24 * 60 * 60 * 1000));
+};

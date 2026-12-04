@@ -3,7 +3,7 @@ import {
   createBullQueue,
   createBullWorker,
   QueueInstance,
-} from './bullmq-runtime.service';
+} from '../../config/bullmq';
 
 export type NotificationQueueJob =
   | { kind: 'outbox-flush' }

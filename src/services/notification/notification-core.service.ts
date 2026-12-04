@@ -10,7 +10,7 @@ import {
 } from '@prisma/client';
 import { prisma } from '../../config/prisma';
 import { OPS_DEPT_ID } from '../../utils/constant';
-import { nowUtc, toBangkokParts } from '../../utils/date';
+import { nowUtc, wholeDayDiff } from '../../utils/date';
 import { NotFoundError } from '../../utils/errors';
 import {
   activeDelegationWhere,
@@ -24,7 +24,7 @@ import type {
 import {
   notificationEmailTransport,
   type EmailDeliveryDraft,
-} from './email/notification-email.service';
+} from '../email/email.service';
 import { mapNotificationRecord } from './notification-response.mapper';
 import { publishNotificationRealtimeEvent } from './realtime/notification-realtime.service';
 
@@ -547,17 +547,5 @@ export const publishPendingNotificationOutbox = async (options?: {
   }
 };
 
-export const wholeDayDiff = (targetDate: Date, now: Date) => {
-  const nowParts = toBangkokParts(now);
-  const targetParts = toBangkokParts(targetDate);
-  const start = Date.UTC(nowParts.year, nowParts.month - 1, nowParts.day);
-  const target = Date.UTC(
-    targetParts.year,
-    targetParts.month - 1,
-    targetParts.day
-  );
-  return Math.round((target - start) / (24 * 60 * 60 * 1000));
-};
-
-export { prisma, NotificationChannel };
+export { prisma, NotificationChannel, wholeDayDiff };
 export type { PersistedNotificationResult };

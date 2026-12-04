@@ -4,7 +4,7 @@ import { txMock } from '../../test/prisma-mock';
 import {
   processResendWebhookEvent,
   ResendWebhookEvent,
-} from '../resend-webhook.service';
+} from '../email/resend-webhook.service';
 import { publishPersistedNotifications } from '../notification/notification.service';
 import { rejectCompletedSubmissionForEmailFailureInTransaction } from '../submission-email-failure.service';
 

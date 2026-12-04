@@ -1,16 +1,16 @@
-import { sendContractCommitteeReminders } from '../notification/email/contract-committee-reminder.service';
-import { sendDailySummaryEmailsToOptedInUsers } from '../notification/email/notification-email.service';
+import { sendContractCommitteeReminders } from '../email/scheduled/contract-committee-reminder.service';
+import { sendDailySummaryEmailsToOptedInUsers } from '../email/email.service';
 import {
-  enqueueScheduledCronTask,
+  enqueueScheduledEmail,
   getScheduleWindow,
-  ScheduledCronTaskJob,
-} from '../queue/cron-queue.service';
+  ScheduledEmailJob,
+} from '../queue/email-queue.service';
 import { runInCronScheduleWindow } from './cron-lock.service';
 
-export const triggerScheduledCronTask = async (job: ScheduledCronTaskJob) => {
+export const triggerScheduledCronTask = async (job: ScheduledEmailJob) => {
   const window = getScheduleWindow();
   const result = await runInCronScheduleWindow(job.kind, window, () =>
-    enqueueScheduledCronTask(job, window)
+    enqueueScheduledEmail(job, window)
   );
 
   return {
@@ -22,7 +22,7 @@ export const triggerScheduledCronTask = async (job: ScheduledCronTaskJob) => {
   };
 };
 
-export const runScheduledCronTask = async (job: ScheduledCronTaskJob) => {
+export const runScheduledCronTask = async (job: ScheduledEmailJob) => {
   switch (job.kind) {
     case 'daily-summary-email':
       return sendDailySummaryEmailsToOptedInUsers();

@@ -2,20 +2,20 @@ import {
   NotificationChannel,
   NotificationDeliveryStatus,
 } from '@prisma/client';
-import { prisma } from '../../../config/prisma';
-import { EmailKind } from '../../../types/email-delivery.type';
-import { activeUserWhere } from '../../../utils/active-state';
-import { OPS_DEPT_ID } from '../../../utils/constant';
-import { formatBangkokDate } from '../../../utils/date';
-import { ForbiddenError, NotFoundError } from '../../../utils/errors';
-import { projectReadWhere } from '../../../utils/project-scope';
+import { prisma } from '../../config/prisma';
+import { EmailKind } from '../../types/email-delivery.type';
+import { activeUserWhere } from '../../utils/active-state';
+import { OPS_DEPT_ID } from '../../utils/constant';
+import { formatBangkokDate } from '../../utils/date';
+import { ForbiddenError, NotFoundError } from '../../utils/errors';
+import { projectReadWhere } from '../../utils/project-scope';
 import {
   buildDailySummaryAudienceText,
   buildDailySummaryEmailContent,
   getDailySummaryCountsForRole,
   resolveDailySummaryRole,
-} from './daily-summary-email.service';
-import { AuthPayload, AuthRoleDetail } from '../../../types/auth.type';
+} from './scheduled/daily-summary-email.service';
+import { AuthPayload, AuthRoleDetail } from '../../types/auth.type';
 import {
   BusinessEmailContent,
   escapeHtml,
@@ -35,7 +35,7 @@ import {
 import {
   EmailDeliverySendError,
   sendTrackedEmail,
-} from '../../email-delivery.service';
+} from './email-delivery.service';
 
 type EmailRecipient = {
   email: string;

@@ -15,7 +15,7 @@ import {
   BusinessEmailContent,
   escapeHtml,
   withBusinessEmailClosing,
-} from './business-email-content';
+} from '../business-email-content';
 
 const DAILY_SUMMARY_ROLE_PRIORITY = [
   UserRole.HEAD_OF_UNIT,

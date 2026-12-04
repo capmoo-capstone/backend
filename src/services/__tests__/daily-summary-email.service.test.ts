@@ -12,7 +12,7 @@ import {
   formatThaiBuddhistDate,
   getDailySummaryCountsForRole,
   resolveDailySummaryRole,
-} from '../notification/email/daily-summary-email.service';
+} from '../email/scheduled/daily-summary-email.service';
 
 const OPS_DEPT_ID = 'DEPT-SUP-OPS';
 const REPORT_DATE = new Date('2026-08-29T03:00:00.000Z');

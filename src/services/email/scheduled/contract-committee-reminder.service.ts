@@ -13,12 +13,12 @@ import {
   formatBangkokDate,
   nowUtc,
   parseBangkokDateTime,
+  wholeDayDiff,
 } from '../../../utils/date';
-import { wholeDayDiff } from '../notification-core.service';
 import {
   buildContractCommitteeReminderEmail,
   notificationEmailTransport,
-} from './notification-email.service';
+} from '../email.service';
 import { rejectCompletedSubmissionForEmailFailure } from '../../submission-email-failure.service';
 
 const CONTRACT_COMMITTEE_EMAIL_KEY = 'contract_committee_email';

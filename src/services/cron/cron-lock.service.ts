@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { runtimeConfig } from '../../config/runtime';
 import { ServiceUnavailableError } from '../../utils/errors';
-import { createRedisClient } from '../../utils/redis';
+import { createRedisClient } from '../../config/redis';
 
 type RedisLockClient = {
   status?: string;

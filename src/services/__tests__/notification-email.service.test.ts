@@ -6,7 +6,7 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { prismaMock, resetPrismaMock } from '../../test/prisma-mock';
 import { EmailKind } from '../../types/email-delivery.type';
-import { sendTrackedEmail } from '../email-delivery.service';
+import { sendTrackedEmail } from '../email/email-delivery.service';
 import {
   buildContractCommitteeReminderEmail,
   notificationEmailTransport,
@@ -17,7 +17,7 @@ import {
   sendRegistrationApprovedEmail,
   sendRegistrationPendingEmail,
   sendVendorEmailForProject,
-} from '../notification/email/notification-email.service';
+} from '../email/email.service';
 
 const FOOTER_NOTICE =
   '(อีเมลฉบับนี้เป็นอีเมลอัตโนมัติ กรุณาอย่าตอบกลับอีเมลฉบับนี้)';

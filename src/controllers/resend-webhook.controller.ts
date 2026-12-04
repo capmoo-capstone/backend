@@ -4,7 +4,7 @@ import { ServiceUnavailableError } from '../utils/errors';
 import {
   ResendWebhookEvent,
   processResendWebhookEvent,
-} from '../services/resend-webhook.service';
+} from '../services/email/resend-webhook.service';
 
 const getHeader = (req: Request, name: string) => {
   const value = req.header(name);

@@ -33,7 +33,7 @@ import { AuthenticatedRequest } from '../types/auth.type';
 import {
   getVendorEmailPreviewForProject,
   sendVendorEmailForProject,
-} from '../services/notification/email/notification-email.service';
+} from '../services/email/email.service';
 
 export const getAll = async (req: AuthenticatedRequest, res: Response) => {
   // #swagger.tags = ['Project']

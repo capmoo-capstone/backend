@@ -8,15 +8,15 @@ import {
   startNotificationWorker,
 } from '../services/queue/notification-queue.service';
 import {
-  SCHEDULED_CRON_QUEUE_NAME,
-  startScheduledCronTaskWorker,
-} from '../services/queue/cron-queue.service';
+  EMAIL_QUEUE_NAME,
+  startEmailWorker,
+} from '../services/queue/email-queue.service';
 import { runScheduledCronTask } from '../services/cron/cron-task.service';
 import {
   assertRedisConfigured,
   WorkerInstance,
   WorkerJob,
-} from '../services/queue/bullmq-runtime.service';
+} from '../config/bullmq';
 
 const observeWorker = <T>(queueName: string, worker: WorkerInstance<T>) => {
   worker.on('ready', () =>
@@ -51,21 +51,21 @@ const run = async () => {
   await enqueueNotificationOutboxFlush();
   await enqueueNotificationCleanup();
 
-  // Queue 1: Notification background jobs
+  // Queue 1 ("notifications"): Scheduled notification background jobs
   //   - outbox-flush : publish pending notifications to Redis Pub/Sub -> SSE
   //   - cleanup      : delete expired notifications older than 30 days
   const notificationWorker = startNotificationWorker(
     processNotificationQueueJob
   );
 
-  // Queue 2: Scheduled cron jobs (enqueued by /api/v1/cron/* when CRON_EXECUTION_MODE=queue)
+  // Queue 2 ("emails"): Scheduled email jobs (enqueued by /api/v1/cron/* in queue mode)
   //   - daily-summary-email         : send daily digest emails
-  //   - contract-committee-reminders: send committee deadline reminders
-  const scheduledCronWorker = startScheduledCronTaskWorker(async (job) => {
+  //   - contract-committee-reminders: send committee deadline reminder emails
+  const emailWorker = startEmailWorker(async (job) => {
     await runScheduledCronTask(job);
   });
 
-  if (!notificationWorker || !scheduledCronWorker) {
+  if (!notificationWorker || !emailWorker) {
     throw new Error('Worker failed to start queue consumers');
   }
 
@@ -73,10 +73,7 @@ const run = async () => {
     NOTIFICATION_QUEUE_NAME,
     notificationWorker as WorkerInstance<unknown>
   );
-  observeWorker(
-    SCHEDULED_CRON_QUEUE_NAME,
-    scheduledCronWorker as WorkerInstance<unknown>
-  );
+  observeWorker(EMAIL_QUEUE_NAME, emailWorker as WorkerInstance<unknown>);
 };
 
 run().catch((error) => {

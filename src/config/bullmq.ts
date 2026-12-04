@@ -1,5 +1,5 @@
-import { isRedisConfigured, runtimeConfig } from '../../config/runtime';
-import { ServiceUnavailableError } from '../../utils/errors';
+import { isRedisConfigured, runtimeConfig } from './runtime';
+import { ServiceUnavailableError } from '../utils/errors';
 
 export type QueueInstance<T> = {
   add(

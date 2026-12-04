@@ -1,7 +1,7 @@
 import { runtimeConfig } from '../../config/runtime';
 import { ServiceUnavailableError } from '../../utils/errors';
-import { sendContractCommitteeReminders } from '../notification/email/contract-committee-reminder.service';
-import { sendDailySummaryEmailsToOptedInUsers } from '../notification/email/notification-email.service';
+import { sendContractCommitteeReminders } from '../email/scheduled/contract-committee-reminder.service';
+import { sendDailySummaryEmailsToOptedInUsers } from '../email/email.service';
 
 export type DirectCronJob =
   | 'contract-committee-reminders'

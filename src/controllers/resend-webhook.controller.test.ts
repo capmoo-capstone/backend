@@ -1,9 +1,9 @@
 import { Webhook } from 'svix';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { processResendWebhookEvent } from '../services/resend-webhook.service';
+import { processResendWebhookEvent } from '../services/email/resend-webhook.service';
 import { receiveResendWebhook } from './resend-webhook.controller';
 
-vi.mock('../services/resend-webhook.service', () => ({
+vi.mock('../services/email/resend-webhook.service', () => ({
   processResendWebhookEvent: vi.fn().mockResolvedValue({ handled: true }),
 }));
 

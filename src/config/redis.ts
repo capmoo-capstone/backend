@@ -1,5 +1,5 @@
 import Redis, { RedisOptions } from 'ioredis';
-import { runtimeConfig } from '../config/runtime';
+import { runtimeConfig } from './runtime';
 
 let publisherClient: Redis | null = null;
 let subscriberClient: Redis | null = null;

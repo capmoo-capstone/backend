@@ -15,10 +15,10 @@ const { runtimeConfig } = vi.hoisted(() => ({
 }));
 
 vi.mock('../../config/runtime', () => ({ runtimeConfig }));
-vi.mock('../notification/email/contract-committee-reminder.service', () => ({
+vi.mock('../email/scheduled/contract-committee-reminder.service', () => ({
   sendContractCommitteeReminders,
 }));
-vi.mock('../notification/email/notification-email.service', () => ({
+vi.mock('../email/email.service', () => ({
   sendDailySummaryEmailsToOptedInUsers,
 }));
 

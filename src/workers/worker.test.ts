@@ -4,7 +4,7 @@ const registerNotificationQueueSchedules = vi.fn();
 const enqueueNotificationOutboxFlush = vi.fn();
 const enqueueNotificationCleanup = vi.fn();
 const startNotificationWorker = vi.fn();
-const startScheduledCronTaskWorker = vi.fn();
+const startEmailWorker = vi.fn();
 const assertRedisConfigured = vi.fn();
 
 vi.mock('../services/queue/notification-queue.handler', () => ({
@@ -23,12 +23,12 @@ vi.mock('../services/cron/cron-task.service', () => ({
   runScheduledCronTask: vi.fn(),
 }));
 
-vi.mock('../services/queue/cron-queue.service', () => ({
-  SCHEDULED_CRON_QUEUE_NAME: 'system-scheduled-cron',
-  startScheduledCronTaskWorker,
+vi.mock('../services/queue/email-queue.service', () => ({
+  EMAIL_QUEUE_NAME: 'emails',
+  startEmailWorker,
 }));
 
-vi.mock('../services/queue/bullmq-runtime.service', () => ({
+vi.mock('../config/bullmq', () => ({
   assertRedisConfigured,
 }));
 
@@ -45,7 +45,7 @@ describe('worker', () => {
     enqueueNotificationOutboxFlush.mockResolvedValue(undefined);
     enqueueNotificationCleanup.mockResolvedValue(undefined);
     startNotificationWorker.mockReturnValue(worker);
-    startScheduledCronTaskWorker.mockReturnValue(worker);
+    startEmailWorker.mockReturnValue(worker);
 
     await import('./worker');
 
@@ -54,6 +54,6 @@ describe('worker', () => {
     expect(enqueueNotificationOutboxFlush).toHaveBeenCalledOnce();
     expect(enqueueNotificationCleanup).toHaveBeenCalledOnce();
     expect(startNotificationWorker).toHaveBeenCalledOnce();
-    expect(startScheduledCronTaskWorker).toHaveBeenCalledOnce();
+    expect(startEmailWorker).toHaveBeenCalledOnce();
   });
 });
