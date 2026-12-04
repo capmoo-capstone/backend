@@ -1,11 +1,9 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const {
-  syncDeadlineNotificationsForAllUsers,
   sendContractCommitteeReminders,
   sendDailySummaryEmailsToOptedInUsers,
 } = vi.hoisted(() => ({
-  syncDeadlineNotificationsForAllUsers: vi.fn(),
   sendContractCommitteeReminders: vi.fn(),
   sendDailySummaryEmailsToOptedInUsers: vi.fn(),
 }));
@@ -17,9 +15,6 @@ const { runtimeConfig } = vi.hoisted(() => ({
 }));
 
 vi.mock('../../config/runtime', () => ({ runtimeConfig }));
-vi.mock('../notification/notification-query.service', () => ({
-  syncDeadlineNotificationsForAllUsers,
-}));
 vi.mock('../notification/email/contract-committee-reminder.service', () => ({
   sendContractCommitteeReminders,
 }));
@@ -33,18 +28,8 @@ describe('direct cron execution', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     runtimeConfig.cronEmailAllowlist = new Set(['allowed@example.com']);
-    syncDeadlineNotificationsForAllUsers.mockResolvedValue(undefined);
     sendContractCommitteeReminders.mockResolvedValue({});
     sendDailySummaryEmailsToOptedInUsers.mockResolvedValue({});
-  });
-
-  it('executes deadline work without Redis or BullMQ', async () => {
-    await expect(runDirectCronTask('process-deadlines')).resolves.toEqual({
-      message: 'process-deadlines completed',
-      skipped: false,
-    });
-
-    expect(syncDeadlineNotificationsForAllUsers).toHaveBeenCalledOnce();
   });
 
   it('passes the normalized allow-list to committee reminders', async () => {

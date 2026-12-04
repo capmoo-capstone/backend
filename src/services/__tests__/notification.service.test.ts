@@ -9,8 +9,8 @@ import {
   deleteExpiredNotifications,
   listNotifications,
   markNotificationRead,
-  processDeadlineQueueJob,
 } from '../notification/notification-query.service';
+import { processNotificationQueueJob } from '../queue/notification-queue.handler';
 import { notificationEmailTransport } from '../notification/email/notification-email.service';
 import { notifyDelegationStarted } from '../notification/notification-trigger.service';
 import { prismaMock, txMock } from '../../test/prisma-mock';
@@ -261,7 +261,7 @@ describe('notification date handling', () => {
   it('routes cleanup worker jobs to notification retention deletion', async () => {
     prismaMock.notification.deleteMany.mockResolvedValueOnce({ count: 2 });
 
-    await processDeadlineQueueJob({ kind: 'cleanup' });
+    await processNotificationQueueJob({ kind: 'cleanup' });
 
     expect(prismaMock.notification.deleteMany).toHaveBeenCalledOnce();
     expect(prismaMock.project.findMany).not.toHaveBeenCalled();

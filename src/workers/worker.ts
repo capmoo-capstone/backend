@@ -1,8 +1,11 @@
 import '../config/env';
-import { processDeadlineQueueJob } from '../services/notification/notification-query.service';
+import { processNotificationQueueJob } from '../services/queue/notification-queue.handler';
 import {
-  DEADLINE_NOTIFICATION_QUEUE_NAME,
-  startNotificationDeadlineWorker,
+  enqueueNotificationCleanup,
+  enqueueNotificationOutboxFlush,
+  NOTIFICATION_QUEUE_NAME,
+  registerNotificationQueueSchedules,
+  startNotificationWorker,
 } from '../services/queue/notification-queue.service';
 import {
   SCHEDULED_CRON_QUEUE_NAME,
@@ -16,7 +19,9 @@ import {
 } from '../services/queue/bullmq-runtime.service';
 
 const observeWorker = <T>(queueName: string, worker: WorkerInstance<T>) => {
-  worker.on('ready', () => console.info('BullMQ worker connected', { queueName }));
+  worker.on('ready', () =>
+    console.info('BullMQ worker connected', { queueName })
+  );
 
   worker.on('failed', (job, error) => {
     const failedJob = job as WorkerJob<T> | undefined;
@@ -39,12 +44,19 @@ const observeWorker = <T>(queueName: string, worker: WorkerInstance<T>) => {
 const run = async () => {
   assertRedisConfigured('worker');
 
-  // Queue 1: Notification background jobs (scheduled by scheduler.job.ts)
+  // Register repeatable BullMQ jobs in Redis and prime one immediate run on startup:
+  //   - outbox-flush : every 30s (NOTIFICATIONS_OUTBOX_REPEAT_MS)
+  //   - cleanup      : every 24h
+  await registerNotificationQueueSchedules();
+  await enqueueNotificationOutboxFlush();
+  await enqueueNotificationCleanup();
+
+  // Queue 1: Notification background jobs
   //   - outbox-flush : publish pending notifications to Redis Pub/Sub -> SSE
-  //   - cleanup      : delete expired notifications from PostgreSQL
-  //   - scan         : no-op placeholder
-  const notificationWorker =
-    startNotificationDeadlineWorker(processDeadlineQueueJob);
+  //   - cleanup      : delete expired notifications older than 30 days
+  const notificationWorker = startNotificationWorker(
+    processNotificationQueueJob
+  );
 
   // Queue 2: Scheduled cron jobs (enqueued by /api/v1/cron/* when CRON_EXECUTION_MODE=queue)
   //   - daily-summary-email         : send daily digest emails
@@ -58,7 +70,7 @@ const run = async () => {
   }
 
   observeWorker(
-    DEADLINE_NOTIFICATION_QUEUE_NAME,
+    NOTIFICATION_QUEUE_NAME,
     notificationWorker as WorkerInstance<unknown>
   );
   observeWorker(

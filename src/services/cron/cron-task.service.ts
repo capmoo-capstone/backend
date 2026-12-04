@@ -1,5 +1,3 @@
-import { ServiceUnavailableError } from '../../utils/errors';
-import { enqueueDeadlineScan } from '../queue/notification-queue.service';
 import { sendContractCommitteeReminders } from '../notification/email/contract-committee-reminder.service';
 import { sendDailySummaryEmailsToOptedInUsers } from '../notification/email/notification-email.service';
 import {
@@ -8,15 +6,6 @@ import {
   ScheduledCronTaskJob,
 } from '../queue/cron-queue.service';
 import { runInCronScheduleWindow } from './cron-lock.service';
-
-export const triggerDeadlineReminderScan = async () => {
-  const queued = await enqueueDeadlineScan();
-  if (!queued) {
-    throw new ServiceUnavailableError('Cron queue is unavailable');
-  }
-
-  return { message: 'Deadline notification sync enqueued' };
-};
 
 export const triggerScheduledCronTask = async (job: ScheduledCronTaskJob) => {
   const window = getScheduleWindow();

@@ -14,35 +14,11 @@ import {
   prisma,
 } from './notification-core.service';
 import {
-  type NotificationDeadlineJob,
-} from '../queue/notification-queue.service';
-import {
   mapNotificationRecord,
   getNotificationKind,
 } from './notification-response.mapper';
 
 const NOTIFICATION_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
-
-export const processDeadlineReminderScan = async (_options?: {
-  userIds?: string[];
-  queueOnly?: boolean;
-}): Promise<void> => {
-  // Deadline scanning for expected_approval_date has been removed.
-};
-
-export const syncDeadlineNotificationsForUser = async (
-  _user: AuthPayload
-): Promise<void> => {
-  // No-op
-};
-
-export const syncDeadlineNotificationsForAllUsers = async (): Promise<void> => {
-  // No-op
-};
-
-export const enqueueDeadlineReminderScan = async (): Promise<void> => {
-  // No-op
-};
 
 export const deleteExpiredNotifications = async (now = nowUtc()) => {
   const cutoff = new Date(now.getTime() - NOTIFICATION_RETENTION_MS);
@@ -54,22 +30,6 @@ export const deleteExpiredNotifications = async (now = nowUtc()) => {
       },
     },
   });
-};
-
-export const processDeadlineQueueJob = async (job: NotificationDeadlineJob) => {
-  if (job.kind === 'scan') {
-    return;
-  }
-
-  if (job.kind === 'outbox-flush') {
-    await publishPendingNotificationOutbox();
-    return;
-  }
-
-  if (job.kind === 'cleanup') {
-    await deleteExpiredNotifications();
-    return;
-  }
 };
 
 export const getNotificationRealtimeBootstrap = async (user: AuthPayload) => {

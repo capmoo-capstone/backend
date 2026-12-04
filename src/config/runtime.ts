@@ -48,10 +48,6 @@ export const runtimeConfig = {
     process.env.NOTIFICATIONS_STREAM_TOKEN_TTL_SECONDS,
     300
   ),
-  deadlineWorkerRepeatMs: parseNumber(
-    process.env.NOTIFICATIONS_DEADLINE_REPEAT_MS,
-    5 * 60_000
-  ),
   outboxWorkerRepeatMs: parseNumber(
     process.env.NOTIFICATIONS_OUTBOX_REPEAT_MS,
     30_000

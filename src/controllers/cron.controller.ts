@@ -2,10 +2,7 @@ import { Request, Response } from 'express';
 import { z } from 'zod';
 import { runtimeConfig } from '../config/runtime';
 import { runWithCronLock } from '../services/cron/cron-lock.service';
-import {
-  triggerDeadlineReminderScan,
-  triggerScheduledCronTask,
-} from '../services/cron/cron-task.service';
+import { triggerScheduledCronTask } from '../services/cron/cron-task.service';
 import {
   DirectCronJob,
   runDirectCronTask,
@@ -53,11 +50,6 @@ const sendCronResponse = async (
     skipped: lock.value.skipped ?? false,
   });
 };
-
-export const processDeadlineNotifications = async (
-  _req: Request,
-  res: Response
-) => sendCronResponse('process-deadlines', triggerDeadlineReminderScan, res);
 
 export const sendTestEmail = async (req: Request, res: Response) => {
   // #swagger.tags = ['Cron']
