@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { Profile, SAML, ValidateInResponseTo } from '@node-saml/node-saml';
 import { XMLParser } from 'fast-xml-parser';
+import { runtimeConfig } from '../../config/runtime';
 import { PrismaSamlRequestCache, claimSamlResponse } from '../../utils/saml-cache';
 import { ServiceUnavailableError, UnauthorizedError } from '../../utils/errors';
 
@@ -279,7 +280,7 @@ const createSamlClient = async (): Promise<SAML> => {
     wantAuthnResponseSigned: true,
     validateInResponseTo: ValidateInResponseTo.always,
     cacheProvider: new PrismaSamlRequestCache(),
-    acceptedClockSkewMs: 30000,
+    acceptedClockSkewMs: runtimeConfig.samlClockSkewMs,
   });
 };
 

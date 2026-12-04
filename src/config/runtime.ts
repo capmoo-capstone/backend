@@ -53,6 +53,7 @@ export const runtimeConfig = {
     30_000
   ),
   notificationCleanupRepeatMs: 24 * 60 * 60_000,
+  samlClockSkewMs: parseNumber(process.env.SAML_CLOCK_SKEW_MS, 300_000),
 };
 
 export const isRedisConfigured = () => Boolean(runtimeConfig.redisUrl);
