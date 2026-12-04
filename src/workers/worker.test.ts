@@ -40,7 +40,7 @@ describe('worker.job', () => {
     startNotificationDeadlineWorker.mockReturnValue(worker);
     startScheduledCronTaskWorker.mockReturnValue(worker);
 
-    await import('./worker.job');
+    await import('./worker');
 
     expect(assertRedisConfigured).toHaveBeenCalledWith('worker');
     expect(startNotificationDeadlineWorker).toHaveBeenCalledOnce();

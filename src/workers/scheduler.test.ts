@@ -23,7 +23,7 @@ describe('scheduler.job', () => {
     enqueueNotificationOutboxFlush.mockResolvedValue(undefined);
     enqueueNotificationCleanup.mockResolvedValue(undefined);
 
-    await import('./scheduler.job');
+    await import('./scheduler');
 
     expect(assertRedisConfigured).toHaveBeenCalledWith('scheduler');
     expect(registerNotificationQueueSchedules).toHaveBeenCalledOnce();
