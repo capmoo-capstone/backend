@@ -1,56 +1,34 @@
-import { readFileSync } from 'node:fs';
+import Redis, { RedisOptions } from 'ioredis';
 import { runtimeConfig } from '../config/runtime';
 
-type RedisClient = {
-  connect(): Promise<void>;
-  quit(): Promise<void>;
-  publish(channel: string, message: string): Promise<number>;
-  psubscribe(...patterns: string[]): Promise<void>;
-  on(event: string, listener: (...args: unknown[]) => void): RedisClient;
-};
+let publisherClient: Redis | null = null;
+let subscriberClient: Redis | null = null;
 
-let publisherClient: RedisClient | null = null;
-let subscriberClient: RedisClient | null = null;
+/**
+ * Creates a standalone ioredis client configured from REDIS_URL, or null when unset.
+ */
+export const createRedisClient = (options: RedisOptions = {}): Redis | null => {
+  if (!runtimeConfig.redisUrl) return null;
 
-const loadRedis = () => {
-  const runtimeRequire = eval('require') as NodeRequire;
-  return runtimeRequire('ioredis') as {
-    default: new (
-      url?: string,
-      options?: Record<string, unknown>
-    ) => RedisClient;
-  };
-};
-
-const getRedisTlsOptions = () => {
-  if (!runtimeConfig.redisUrl.startsWith('rediss://')) return undefined;
-
-  return {
-    ca: runtimeConfig.redisTlsCaPath
-      ? readFileSync(runtimeConfig.redisTlsCaPath, 'utf8')
-      : undefined,
-    servername: runtimeConfig.redisTlsServername || undefined,
-    rejectUnauthorized: runtimeConfig.redisTlsRejectUnauthorized,
-  };
-};
-
-const createRedisClient = (blocking = false) =>
-  new (loadRedis().default)(runtimeConfig.redisUrl, {
-    maxRetriesPerRequest: blocking ? null : 1,
+  return new Redis(runtimeConfig.redisUrl, {
     lazyConnect: true,
-    enableOfflineQueue: !blocking,
-    tls: getRedisTlsOptions(),
+    ...options,
   });
+};
 
 export const getRedisPublisher = () => {
-  if (!runtimeConfig.redisUrl) return null;
-  publisherClient ??= createRedisClient(false);
+  publisherClient ??= createRedisClient({
+    maxRetriesPerRequest: 1,
+    enableOfflineQueue: true,
+  });
   return publisherClient;
 };
 
 export const getRedisSubscriber = () => {
-  if (!runtimeConfig.redisUrl) return null;
-  subscriberClient ??= createRedisClient(true);
+  subscriberClient ??= createRedisClient({
+    maxRetriesPerRequest: null,
+    enableOfflineQueue: false,
+  });
   return subscriberClient;
 };
 

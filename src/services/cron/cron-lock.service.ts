@@ -1,8 +1,7 @@
 import { randomUUID } from 'node:crypto';
-import { readFileSync } from 'node:fs';
-import Redis from 'ioredis';
 import { runtimeConfig } from '../../config/runtime';
 import { ServiceUnavailableError } from '../../utils/errors';
+import { createRedisClient } from '../../utils/redis';
 
 type RedisLockClient = {
   status?: string;
@@ -15,27 +14,13 @@ type RedisLockClient = {
 const RELEASE_SCRIPT =
   "if redis.call('get', KEYS[1]) == ARGV[1] then return redis.call('del', KEYS[1]) else return 0 end";
 
-const getClient = () => {
-  if (!runtimeConfig.redisUrl) return null;
-
-  const tls = runtimeConfig.redisUrl.startsWith('rediss://')
-    ? {
-        ca: runtimeConfig.redisTlsCaPath
-          ? readFileSync(runtimeConfig.redisTlsCaPath, 'utf8')
-          : undefined,
-        servername: runtimeConfig.redisTlsServername || undefined,
-        rejectUnauthorized: runtimeConfig.redisTlsRejectUnauthorized,
-      }
-    : undefined;
-
-  return new Redis(runtimeConfig.redisUrl, {
+const getClient = () =>
+  createRedisClient({
     lazyConnect: true,
     maxRetriesPerRequest: 1,
     enableOfflineQueue: false,
     connectTimeout: runtimeConfig.cronRequestTimeoutMs,
-    tls,
   });
-};
 
 const withTimeout = async <T>(promise: Promise<T>) => {
   let timer: ReturnType<typeof setTimeout> | undefined;

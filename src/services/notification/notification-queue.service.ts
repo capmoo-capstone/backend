@@ -1,7 +1,7 @@
 import { runtimeConfig } from '../../config/runtime';
 import {
-  getQueueConnection,
-  loadBullMq,
+  createBullQueue,
+  createBullWorker,
   QueueInstance,
 } from '../queue/bullmq-runtime.service';
 
@@ -32,15 +32,9 @@ export const DEADLINE_NOTIFICATION_QUEUE_NAME =
 let deadlineQueue: QueueInstance<NotificationDeadlineJob> | null = null;
 
 export const getDeadlineQueue = () => {
-  const connection = getQueueConnection();
-  if (!connection) return null;
-
-  const { Queue } = loadBullMq();
-  deadlineQueue ??= new Queue(DEADLINE_NOTIFICATION_QUEUE_NAME, {
-    connection,
-    prefix: runtimeConfig.redisPrefix,
-  });
-
+  deadlineQueue ??= createBullQueue<NotificationDeadlineJob>(
+    DEADLINE_NOTIFICATION_QUEUE_NAME
+  );
   return deadlineQueue;
 };
 
@@ -105,23 +99,13 @@ export const enqueueDeadlineDispatch = async (
 
 export const startNotificationDeadlineWorker = (
   processor: (job: NotificationDeadlineJob) => Promise<void>
-) => {
-  const connection = getQueueConnection();
-  if (!connection) return null;
-
-  const { Worker } = loadBullMq();
-
-  return new Worker<NotificationDeadlineJob>(
+) =>
+  createBullWorker<NotificationDeadlineJob>(
     DEADLINE_NOTIFICATION_QUEUE_NAME,
     async (job) => {
       await processor(job.data);
-    },
-    {
-      connection,
-      prefix: runtimeConfig.redisPrefix,
     }
   );
-};
 
 export const registerNotificationQueueSchedules = async () => {
   const queue = getDeadlineQueue();

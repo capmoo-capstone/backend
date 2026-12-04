@@ -1,9 +1,7 @@
-import { runtimeConfig } from '../../config/runtime';
 import {
-  getQueueConnection,
-  loadBullMq,
+  createBullQueue,
+  createBullWorker,
   QueueInstance,
-  WorkerInstance,
 } from '../queue/bullmq-runtime.service';
 import { ServiceUnavailableError } from '../../utils/errors';
 
@@ -24,15 +22,7 @@ export const scheduledCronJobId = (
 ) => `scheduled-${job.kind}-${window}`;
 
 export const getScheduledCronQueue = () => {
-  const connection = getQueueConnection();
-  if (!connection) return null;
-
-  const { Queue } = loadBullMq();
-  cronQueue ??= new Queue(SCHEDULED_CRON_QUEUE_NAME, {
-    connection,
-    prefix: runtimeConfig.redisPrefix,
-  });
-
+  cronQueue ??= createBullQueue<ScheduledCronTaskJob>(SCHEDULED_CRON_QUEUE_NAME);
   return cronQueue;
 };
 
@@ -56,14 +46,8 @@ export const enqueueScheduledCronTask = async (
 
 export const startScheduledCronTaskWorker = (
   processor: (job: ScheduledCronTaskJob) => Promise<void>
-) => {
-  const connection = getQueueConnection();
-  if (!connection) return null;
-
-  const { Worker } = loadBullMq();
-  return new Worker<ScheduledCronTaskJob>(
+) =>
+  createBullWorker<ScheduledCronTaskJob>(
     SCHEDULED_CRON_QUEUE_NAME,
-    async (job) => processor(job.data),
-    { connection, prefix: runtimeConfig.redisPrefix }
+    async (job) => processor(job.data)
   );
-};

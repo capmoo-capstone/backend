@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { isRedisConfigured, runtimeConfig } from '../../config/runtime';
 import { ServiceUnavailableError } from '../../utils/errors';
 
@@ -42,25 +41,12 @@ export const loadBullMq = () => {
   return runtimeRequire('bullmq') as BullMqModule;
 };
 
-const getRedisTlsOptions = () => {
-  if (!runtimeConfig.redisUrl.startsWith('rediss://')) return undefined;
-
-  return {
-    ca: runtimeConfig.redisTlsCaPath
-      ? readFileSync(runtimeConfig.redisTlsCaPath, 'utf8')
-      : undefined,
-    servername: runtimeConfig.redisTlsServername || undefined,
-    rejectUnauthorized: runtimeConfig.redisTlsRejectUnauthorized,
-  };
-};
-
 export const getQueueConnection = () => {
   if (!runtimeConfig.redisUrl) return null;
 
   try {
     return {
       url: runtimeConfig.redisUrl,
-      tls: getRedisTlsOptions(),
       maxRetriesPerRequest: null,
       connectTimeout: runtimeConfig.cronRequestTimeoutMs,
     };
@@ -70,6 +56,31 @@ export const getQueueConnection = () => {
     });
     throw new ServiceUnavailableError('Redis queue is unavailable');
   }
+};
+
+export const createBullQueue = <T>(name: string): QueueInstance<T> | null => {
+  const connection = getQueueConnection();
+  if (!connection) return null;
+
+  const { Queue } = loadBullMq();
+  return new Queue<T>(name, {
+    connection,
+    prefix: runtimeConfig.redisPrefix,
+  });
+};
+
+export const createBullWorker = <T>(
+  name: string,
+  processor: (job: WorkerJob<T>) => Promise<unknown>
+): WorkerInstance<T> | null => {
+  const connection = getQueueConnection();
+  if (!connection) return null;
+
+  const { Worker } = loadBullMq();
+  return new Worker<T>(name, processor, {
+    connection,
+    prefix: runtimeConfig.redisPrefix,
+  });
 };
 
 export const assertRedisConfigured = (processRole: string) => {
