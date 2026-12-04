@@ -284,12 +284,3 @@ export const VendorEmailPreviewQuerySchema = z.object({
 export type VendorEmailPreviewQueryDto = z.infer<
   typeof VendorEmailPreviewQuerySchema
 >;
-
-export const CronSendVendorPoEmailSchema = z.object({
-  projectId: z.string().trim().min(1, 'projectId is required'),
-  recipient: z.string().trim().email('Invalid email address'),
-  data: VendorPoEmailDataSchema,
-});
-export type CronSendVendorPoEmailDto = z.infer<
-  typeof CronSendVendorPoEmailSchema
->;

@@ -4,7 +4,7 @@ import {
   enqueueScheduledEmail,
   getScheduleWindow,
   ScheduledEmailJob,
-} from '../queue/email-queue.service';
+} from '../queue/email.queue';
 import { runInCronScheduleWindow } from './cron-lock.service';
 
 export const triggerScheduledCronTask = async (job: ScheduledEmailJob) => {

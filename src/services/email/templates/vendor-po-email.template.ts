@@ -1,17 +1,11 @@
-import { BusinessEmailContent, escapeHtml } from '../business-email-content';
+import { escapeHtml } from '../email-layout';
+import type {
+  BusinessEmailContent,
+  VendorPoEmailData,
+  VendorPoEmailPreview,
+} from '../email.type';
 
-export interface VendorPoEmailData {
-  poNumber: string;
-  vendorName?: string | null;
-  additionalMessage?: string | null;
-}
-
-export interface VendorPoEmailPreview {
-  subject: string;
-  lockedBody: string;
-  vendorFormUrl: string;
-  autoNotice: string;
-}
+export type { VendorPoEmailData, VendorPoEmailPreview };
 
 const AUTOMATED_NOTICE =
   '(อีเมลฉบับนี้เป็นอีเมลอัตโนมัติ กรุณาอย่าตอบกลับอีเมลฉบับนี้)';

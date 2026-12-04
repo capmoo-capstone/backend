@@ -1,19 +1,11 @@
-import { BusinessEmailContent, escapeHtml } from '../business-email-content';
+import { escapeHtml } from '../email-layout';
+import type {
+  BusinessEmailContent,
+  VendorRequestEditEmailData,
+  VendorRequestEditEmailPreview,
+} from '../email.type';
 
-export interface VendorRequestEditEmailData {
-  poNumber: string;
-  vendorName?: string | null;
-  additionalMessage?: string | null;
-  installmentNo?: number | null;
-  reason?: string | null;
-}
-
-export interface VendorRequestEditEmailPreview {
-  subject: string;
-  lockedBody: string;
-  vendorFormUrl: string;
-  autoNotice: string;
-}
+export type { VendorRequestEditEmailData, VendorRequestEditEmailPreview };
 
 const AUTOMATED_NOTICE =
   '(อีเมลฉบับนี้เป็นอีเมลอัตโนมัติ กรุณาอย่าตอบกลับอีเมลฉบับนี้)';

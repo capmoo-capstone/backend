@@ -9,8 +9,8 @@ import { AuthenticatedRequest } from '../auth/auth.type';
 import {
   issueNotificationStreamToken,
   verifyNotificationStreamToken,
-} from './realtime/notification-stream-token.service';
-import { openNotificationStream } from './realtime/notification-realtime.service';
+} from './realtime/sse-token.service';
+import { openNotificationStream } from './realtime/sse.service';
 import { runtimeConfig } from '../../config/runtime';
 
 export const listNotifications = async (

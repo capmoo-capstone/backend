@@ -15,7 +15,7 @@ import {
   BusinessEmailContent,
   escapeHtml,
   withBusinessEmailClosing,
-} from '../business-email-content';
+} from '../email-layout';
 
 const DAILY_SUMMARY_ROLE_PRIORITY = [
   UserRole.HEAD_OF_UNIT,
@@ -54,20 +54,12 @@ const thaiBuddhistDateFormatter = new Intl.DateTimeFormat('th-TH', {
   year: 'numeric',
 });
 
-export interface DailySummaryCounts {
-  new_count: number;
-  completed_count: number;
-  pending_count: number;
-  urgent_count: number;
-}
+import type {
+  DailySummaryCounts,
+  DailySummaryEmailContentInput,
+} from '../email.type';
 
-export interface DailySummaryEmailContentInput {
-  fullName: string;
-  audienceText: string;
-  counts: DailySummaryCounts;
-  reportDate: Date;
-  appPublicUrl: string;
-}
+export type { DailySummaryCounts, DailySummaryEmailContentInput };
 
 const emptyWhere = (): Prisma.ProjectWhereInput => ({ id: { in: [] } });
 

@@ -1,17 +1,8 @@
 import { Request, Response } from 'express';
-import { z } from 'zod';
 import { runtimeConfig } from '../../config/runtime';
 import { runWithCronLock } from './cron-lock.service';
 import { triggerScheduledCronTask } from './cron-task.service';
-import {
-  DirectCronJob,
-  runDirectCronTask,
-} from './direct-cron.service';
-import {
-  sendHelloTestEmail,
-  sendVendorEmailForProject,
-} from '../email/email.service';
-import { CronSendVendorPoEmailSchema } from '../project/project.schema';
+import { DirectCronJob, runDirectCronTask } from './direct-cron.service';
 
 const sendCronResponse = async (
   job: DirectCronJob,
@@ -48,42 +39,6 @@ const sendCronResponse = async (
     message: lock.value.message,
     queued: lock.value.queued ?? true,
     skipped: lock.value.skipped ?? false,
-  });
-};
-
-export const sendTestEmail = async (req: Request, res: Response) => {
-  // #swagger.tags = ['Cron']
-  // #swagger.security = [{ bearerAuth: [] }]
-  const to =
-    typeof req.query.to === 'string' && req.query.to.trim().length > 0
-      ? req.query.to.trim()
-      : undefined;
-
-  await sendHelloTestEmail(to);
-  return res.status(200).json({
-    status: 'success',
-    message: 'Test email sent',
-    to: to ?? null,
-  });
-};
-
-export const sendVendorPoEmail = async (req: Request, res: Response) => {
-  // #swagger.tags = ['Cron']
-  // #swagger.security = [{ bearerAuth: [] }]
-  const { projectId, recipient, data } = CronSendVendorPoEmailSchema.parse(
-    req.body
-  );
-  const result = await sendVendorEmailForProject(projectId, {
-    recipient,
-    templateId: 'VENDOR_PO_REQUEST',
-    data,
-  });
-
-  return res.status(200).json({
-    status: 'success',
-    message: 'Vendor email sent',
-    projectId: result.projectId,
-    to: result.recipientEmail,
   });
 };
 

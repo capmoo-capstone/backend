@@ -4,7 +4,11 @@ import {
   NotificationChannel,
   NotificationDeliveryStatus,
   NotificationPriority,
+  Prisma,
+  UserRole,
 } from '@prisma/client';
+
+export type TxClient = Prisma.TransactionClient;
 
 export type NotificationKind =
   | 'ASSIGNED_PROJECTS'
@@ -83,3 +87,35 @@ export interface PersistedNotificationResult {
   notification: Notification;
   unreadCount: number;
 }
+
+export type NotificationRealtimeEventType =
+  | 'notification.created'
+  | 'notification.updated';
+
+export interface NotificationRealtimeEvent {
+  type: NotificationRealtimeEventType;
+  notification: NotificationListItemResponse;
+  unread_count: number;
+}
+
+export type NotificationDispatchInput = {
+  recipient_ids: string[];
+  actor_id?: string | null;
+  project_id?: string | null;
+  kind: NotificationKind;
+  category: NotificationCategory;
+  priority: NotificationPriority;
+  title: string;
+  body: string;
+  target_path?: string | null;
+  action_label?: string | null;
+  requires_action?: boolean;
+  dedupe_key?: string | null;
+  metadata?: Record<string, unknown> | null;
+};
+
+export type RoleScope = {
+  role: UserRole;
+  unit_id?: string | null;
+  dept_id?: string | null;
+};

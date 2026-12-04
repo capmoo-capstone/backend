@@ -1,16 +1,16 @@
 import '../config/env';
-import { processNotificationQueueJob } from '../services/queue/notification-queue.handler';
+import { processNotificationQueueJob } from '../services/queue/notification.processor';
 import {
   enqueueNotificationCleanup,
   enqueueNotificationOutboxFlush,
   NOTIFICATION_QUEUE_NAME,
   registerNotificationQueueSchedules,
   startNotificationWorker,
-} from '../services/queue/notification-queue.service';
+} from '../services/queue/notification.queue';
 import {
   EMAIL_QUEUE_NAME,
   startEmailWorker,
-} from '../services/queue/email-queue.service';
+} from '../services/queue/email.queue';
 import { runScheduledCronTask } from '../services/cron/cron-task.service';
 import {
   assertRedisConfigured,
