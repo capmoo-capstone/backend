@@ -29,7 +29,7 @@ import {
 } from '../submission.service';
 import { CreateStaffSubmissionSchema } from '../../schemas/submission.schema';
 import { OPS_DEPT_ID } from '../../utils/constant';
-import * as NotificationEmailService from '../notification/notification-email.service';
+import * as NotificationEmailService from '../notification/email/notification-email.service';
 import * as SubmissionEmailFailureService from '../submission-email-failure.service';
 
 vi.mock('../../utils/phase-status', () => ({
@@ -42,7 +42,7 @@ vi.mock('../storage.service', () => ({
   ),
 }));
 
-vi.mock('../notification/notification-realtime.service', () => ({
+vi.mock('../notification/realtime/notification-realtime.service', () => ({
   publishNotificationRealtimeEvent: vi.fn().mockResolvedValue(undefined),
 }));
 

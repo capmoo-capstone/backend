@@ -1,12 +1,12 @@
 import { ServiceUnavailableError } from '../../utils/errors';
-import { enqueueDeadlineScan } from '../notification/notification-queue.service';
-import { sendContractCommitteeReminders } from '../notification/contract-committee-reminder.service';
-import { sendDailySummaryEmailsToOptedInUsers } from '../notification/notification-email.service';
+import { enqueueDeadlineScan } from '../queue/notification-queue.service';
+import { sendContractCommitteeReminders } from '../notification/email/contract-committee-reminder.service';
+import { sendDailySummaryEmailsToOptedInUsers } from '../notification/email/notification-email.service';
 import {
   enqueueScheduledCronTask,
   getScheduleWindow,
   ScheduledCronTaskJob,
-} from './cron-queue.service';
+} from '../queue/cron-queue.service';
 import { runInCronScheduleWindow } from './cron-lock.service';
 
 export const triggerDeadlineReminderScan = async () => {

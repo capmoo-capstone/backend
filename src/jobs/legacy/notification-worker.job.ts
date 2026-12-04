@@ -1,12 +1,12 @@
-import { runtimeConfig } from '../config/runtime';
+import { runtimeConfig } from '../../config/runtime';
 import {
   enqueueDeadlineScan,
   enqueueNotificationCleanup,
   enqueueNotificationOutboxFlush,
   getDeadlineQueue,
   startNotificationDeadlineWorker,
-} from '../services/notification/notification-queue.service';
-import { processDeadlineQueueJob } from '../services/notification/notification-query.service';
+} from '../../services/queue/notification-queue.service';
+import { processDeadlineQueueJob } from '../../services/notification/notification-query.service';
 
 const run = async () => {
   const worker = startNotificationDeadlineWorker(processDeadlineQueueJob);

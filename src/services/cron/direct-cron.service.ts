@@ -1,8 +1,8 @@
 import { runtimeConfig } from '../../config/runtime';
 import { ServiceUnavailableError } from '../../utils/errors';
 import { syncDeadlineNotificationsForAllUsers } from '../notification/notification-query.service';
-import { sendContractCommitteeReminders } from '../notification/contract-committee-reminder.service';
-import { sendDailySummaryEmailsToOptedInUsers } from '../notification/notification-email.service';
+import { sendContractCommitteeReminders } from '../notification/email/contract-committee-reminder.service';
+import { sendDailySummaryEmailsToOptedInUsers } from '../notification/email/notification-email.service';
 
 export type DirectCronJob =
   | 'process-deadlines'

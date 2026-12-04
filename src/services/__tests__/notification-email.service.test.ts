@@ -17,7 +17,7 @@ import {
   sendRegistrationApprovedEmail,
   sendRegistrationPendingEmail,
   sendVendorEmailForProject,
-} from '../notification/notification-email.service';
+} from '../notification/email/notification-email.service';
 
 const FOOTER_NOTICE =
   '(อีเมลฉบับนี้เป็นอีเมลอัตโนมัติ กรุณาอย่าตอบกลับอีเมลฉบับนี้)';

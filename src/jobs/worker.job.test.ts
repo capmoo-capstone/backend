@@ -8,7 +8,7 @@ vi.mock('../services/notification/notification-query.service', () => ({
   processDeadlineQueueJob: vi.fn(),
 }));
 
-vi.mock('../services/notification/notification-queue.service', () => ({
+vi.mock('../services/queue/notification-queue.service', () => ({
   DEADLINE_NOTIFICATION_QUEUE_NAME: 'notifications-deadline-reminders',
   startNotificationDeadlineWorker,
 }));
@@ -17,7 +17,7 @@ vi.mock('../services/cron/cron-task.service', () => ({
   runScheduledCronTask: vi.fn(),
 }));
 
-vi.mock('../services/cron/cron-queue.service', () => ({
+vi.mock('../services/queue/cron-queue.service', () => ({
   SCHEDULED_CRON_QUEUE_NAME: 'system-scheduled-cron',
   startScheduledCronTaskWorker,
 }));

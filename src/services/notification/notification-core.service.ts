@@ -24,9 +24,9 @@ import type {
 import {
   notificationEmailTransport,
   type EmailDeliveryDraft,
-} from './notification-email.service';
+} from './email/notification-email.service';
 import { mapNotificationRecord } from './notification-response.mapper';
-import { publishNotificationRealtimeEvent } from './notification-realtime.service';
+import { publishNotificationRealtimeEvent } from './realtime/notification-realtime.service';
 
 export type TxClient = Prisma.TransactionClient;
 type NotificationRealtimeEventType =

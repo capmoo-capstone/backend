@@ -2,7 +2,7 @@ import { UserRole } from '@prisma/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { OPS_DEPT_ID } from '../../utils/constant';
 import { prismaMock, txMock } from '../../test/prisma-mock';
-import * as NotificationRealtimeService from '../notification/notification-realtime.service';
+import * as NotificationRealtimeService from '../notification/realtime/notification-realtime.service';
 import {
   addDelegation,
   cancelDelegation,

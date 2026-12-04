@@ -11,11 +11,11 @@ import {
   markNotificationRead,
   processDeadlineQueueJob,
 } from '../notification/notification-query.service';
-import { notificationEmailTransport } from '../notification/notification-email.service';
+import { notificationEmailTransport } from '../notification/email/notification-email.service';
 import { notifyDelegationStarted } from '../notification/notification-trigger.service';
 import { prismaMock, txMock } from '../../test/prisma-mock';
 import type { AuthPayload } from '../../types/auth.type';
-import * as NotificationRealtimeService from '../notification/notification-realtime.service';
+import * as NotificationRealtimeService from '../notification/realtime/notification-realtime.service';
 
 const user: AuthPayload = {
   token: '',

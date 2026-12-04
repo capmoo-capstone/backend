@@ -6,7 +6,7 @@ import {
   ListRegistrationRequestsQuerySchema,
 } from '../../schemas/registration.schema';
 import { prismaMock, txMock } from '../../test/prisma-mock';
-import * as NotificationEmailService from '../notification/notification-email.service';
+import * as NotificationEmailService from '../notification/email/notification-email.service';
 import {
   approveRegistrationRequest,
   createRegistrationRequest,

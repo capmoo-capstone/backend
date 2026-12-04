@@ -20,10 +20,10 @@ vi.mock('../../config/runtime', () => ({ runtimeConfig }));
 vi.mock('../notification/notification-query.service', () => ({
   syncDeadlineNotificationsForAllUsers,
 }));
-vi.mock('../notification/contract-committee-reminder.service', () => ({
+vi.mock('../notification/email/contract-committee-reminder.service', () => ({
   sendContractCommitteeReminders,
 }));
-vi.mock('../notification/notification-email.service', () => ({
+vi.mock('../notification/email/notification-email.service', () => ({
   sendDailySummaryEmailsToOptedInUsers,
 }));
 

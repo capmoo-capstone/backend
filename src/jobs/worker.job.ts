@@ -3,11 +3,11 @@ import { processDeadlineQueueJob } from '../services/notification/notification-q
 import {
   DEADLINE_NOTIFICATION_QUEUE_NAME,
   startNotificationDeadlineWorker,
-} from '../services/notification/notification-queue.service';
+} from '../services/queue/notification-queue.service';
 import {
   SCHEDULED_CRON_QUEUE_NAME,
   startScheduledCronTaskWorker,
-} from '../services/cron/cron-queue.service';
+} from '../services/queue/cron-queue.service';
 import { runScheduledCronTask } from '../services/cron/cron-task.service';
 import {
   assertRedisConfigured,
@@ -39,8 +39,16 @@ const observeWorker = <T>(queueName: string, worker: WorkerInstance<T>) => {
 const run = async () => {
   assertRedisConfigured('worker');
 
+  // Queue 1: Notification background jobs (scheduled by scheduler.job.ts)
+  //   - outbox-flush : publish pending notifications to Redis Pub/Sub -> SSE
+  //   - cleanup      : delete expired notifications from PostgreSQL
+  //   - scan         : no-op placeholder
   const notificationWorker =
     startNotificationDeadlineWorker(processDeadlineQueueJob);
+
+  // Queue 2: Scheduled cron jobs (enqueued by /api/v1/cron/* when CRON_EXECUTION_MODE=queue)
+  //   - daily-summary-email         : send daily digest emails
+  //   - contract-committee-reminders: send committee deadline reminders
   const scheduledCronWorker = startScheduledCronTaskWorker(async (job) => {
     await runScheduledCronTask(job);
   });

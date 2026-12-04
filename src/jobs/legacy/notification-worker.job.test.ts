@@ -7,7 +7,7 @@ const enqueueNotificationCleanup = vi.fn();
 const startNotificationDeadlineWorker = vi.fn();
 const getDeadlineQueue = vi.fn();
 
-vi.mock('../config/runtime', () => ({
+vi.mock('../../config/runtime', () => ({
   runtimeConfig: {
     deadlineWorkerRepeatMs: 300000,
     outboxWorkerRepeatMs: 30000,
@@ -15,7 +15,7 @@ vi.mock('../config/runtime', () => ({
   },
 }));
 
-vi.mock('../services/notification/notification-queue.service', () => ({
+vi.mock('../../services/queue/notification-queue.service', () => ({
   enqueueDeadlineScan,
   enqueueNotificationCleanup,
   enqueueNotificationOutboxFlush,
@@ -23,7 +23,7 @@ vi.mock('../services/notification/notification-queue.service', () => ({
   startNotificationDeadlineWorker,
 }));
 
-vi.mock('../services/notification/notification-query.service', () => ({
+vi.mock('../../services/notification/notification-query.service', () => ({
   processDeadlineQueueJob: vi.fn(),
 }));
 

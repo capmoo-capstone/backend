@@ -22,7 +22,7 @@ import {
   PaginatedRegistrationRequest,
   RegistrationRequestItem,
 } from '../types/registration.type';
-import * as NotificationEmailService from './notification/notification-email.service';
+import * as NotificationEmailService from './notification/email/notification-email.service';
 
 const safeUserSelect = {
   id: true,

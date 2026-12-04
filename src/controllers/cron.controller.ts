@@ -13,7 +13,7 @@ import {
 import {
   sendHelloTestEmail,
   sendVendorEmailForProject,
-} from '../services/notification/notification-email.service';
+} from '../services/notification/email/notification-email.service';
 import { CronSendVendorPoEmailSchema } from '../schemas/project.schema';
 
 const sendCronResponse = async (

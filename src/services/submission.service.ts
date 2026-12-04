@@ -60,7 +60,7 @@ import {
 } from '../utils/access-policy';
 import { assertCanReadProject, projectReadWhere } from '../utils/project-scope';
 import { isHeadOfSupplyUnit } from '../utils/permissions';
-import { sendVendorEmailForProject } from './notification/notification-email.service';
+import { sendVendorEmailForProject } from './notification/email/notification-email.service';
 import { rejectCompletedSubmissionForEmailFailure } from './submission-email-failure.service';
 
 const getSubmissionRound = async (

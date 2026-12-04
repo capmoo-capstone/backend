@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   getScheduleWindow,
   scheduledCronJobId,
-} from './cron-queue.service';
+} from '../queue/cron-queue.service';
 
 describe('scheduled cron queue', () => {
   it('uses one deterministic ID for a job kind in one UTC date window', () => {

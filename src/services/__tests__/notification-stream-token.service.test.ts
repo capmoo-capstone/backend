@@ -3,7 +3,7 @@ import type { AuthPayload } from '../../types/auth.type';
 import {
   issueNotificationStreamToken,
   verifyNotificationStreamToken,
-} from '../notification/notification-stream-token.service';
+} from '../notification/realtime/notification-stream-token.service';
 
 const user: AuthPayload = {
   token: 'user-token',

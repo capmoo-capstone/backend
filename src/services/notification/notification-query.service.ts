@@ -15,7 +15,7 @@ import {
 } from './notification-core.service';
 import {
   type NotificationDeadlineJob,
-} from './notification-queue.service';
+} from '../queue/notification-queue.service';
 import {
   mapNotificationRecord,
   getNotificationKind,
