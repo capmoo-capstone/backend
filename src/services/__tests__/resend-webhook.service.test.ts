@@ -6,9 +6,9 @@ import {
   ResendWebhookEvent,
 } from '../email/resend-webhook.service';
 import { publishPersistedNotifications } from '../notification/notification.service';
-import { rejectCompletedSubmissionForEmailFailureInTransaction } from '../submission-email-failure.service';
+import { rejectCompletedSubmissionForEmailFailureInTransaction } from '../submission/submission-email-failure.service';
 
-vi.mock('../submission-email-failure.service', () => ({
+vi.mock('../submission/submission-email-failure.service', () => ({
   rejectCompletedSubmissionForEmailFailureInTransaction: vi
     .fn()
     .mockResolvedValue({ changed: true, notificationResults: [] }),

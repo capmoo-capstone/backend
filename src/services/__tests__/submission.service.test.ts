@@ -16,7 +16,7 @@ import {
 } from '../../utils/errors';
 import { syncProjectPhases } from '../../utils/phase-status';
 import { txMock, prismaMock } from '../../test/prisma-mock';
-import { generatePresignedDownloadUrl } from '../storage.service';
+import { generatePresignedDownloadUrl } from '../storage/storage.service';
 import {
   approveSubmission,
   createStaffSubmissionsProject,
@@ -26,17 +26,17 @@ import {
   proposeSubmission,
   rejectSubmission,
   signAndCompleteSubmission,
-} from '../submission.service';
-import { CreateStaffSubmissionSchema } from '../../schemas/submission.schema';
+} from '../submission/submission.service';
+import { CreateStaffSubmissionSchema } from '../submission/submission.schema';
 import { OPS_DEPT_ID } from '../../utils/constant';
 import * as NotificationEmailService from '../email/email.service';
-import * as SubmissionEmailFailureService from '../submission-email-failure.service';
+import * as SubmissionEmailFailureService from '../submission/submission-email-failure.service';
 
 vi.mock('../../utils/phase-status', () => ({
   syncProjectPhases: vi.fn().mockResolvedValue({ id: 'project-1' }),
 }));
 
-vi.mock('../storage.service', () => ({
+vi.mock('../storage/storage.service', () => ({
   generatePresignedDownloadUrl: vi.fn(
     async (key: string) => `https://files.test/${key}`
   ),

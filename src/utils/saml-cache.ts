@@ -2,7 +2,7 @@ import { CacheItem, CacheProvider } from '@node-saml/node-saml';
 import { createHash } from 'crypto';
 import { prisma } from '../config/prisma';
 import { UnauthorizedError } from './errors';
-import { AuthPayload } from '../types/auth.type';
+import { AuthPayload } from '../services/auth/auth.type';
 import { randomBytes } from 'node:crypto';
 
 export const SAML_REQUEST_TTL_MS = 5 * 60 * 1000;

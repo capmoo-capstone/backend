@@ -1,7 +1,7 @@
 import { ProjectStatus, UnitResponsibleType, UserRole } from '@prisma/client';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { CONTRACT_UNIT_ID, OPS_DEPT_ID } from '../../utils/constant';
-import { CompleteProcurementPhaseSchema } from '../../schemas/project.schema';
+import { CompleteProcurementPhaseSchema } from '../project/project.schema';
 import { txMock } from '../../test/prisma-mock';
 import {
   approveCancellation,
@@ -9,7 +9,7 @@ import {
   closeProject,
   completeProcurementPhase,
   rejectCancellation,
-} from '../project-lifecycle.service';
+} from '../project/project-lifecycle.service';
 
 const staffUser = {
   id: 'staff-1',

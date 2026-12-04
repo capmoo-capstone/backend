@@ -10,18 +10,18 @@ import { NotFoundError } from '../../utils/errors';
 import {
   countBangkokWorkingDays,
   getBangkokWorkingDayHolidayIndex,
-} from '../holiday.service';
+} from '../holiday/holiday.service';
 import {
   IndividualDashboardQuery,
   IndividualTodoQuery,
   IndividualTodoTotalQuery,
-} from '../../schemas/dashboard.schema';
-import { AuthPayload } from '../../types/auth.type';
-import { PaginatedProjects } from '../../types/project.type';
+} from './dashboard.schema';
+import { AuthPayload } from '../auth/auth.type';
+import { PaginatedProjects } from '../project/project.type';
 import {
   DurationComparisonItem,
   IndividualDashboardResponse,
-} from '../../types/dashboard.type';
+} from './dashboard.type';
 import { resolveTargetUnitId } from './dashboard.helper';
 
 type CompletedPhase = {

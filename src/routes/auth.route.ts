@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import * as controller from '../controllers/auth.controller';
+import * as controller from '../services/auth/auth.controller';
 import { protect, requireSupplyRoles } from '../middlewares/auth';
 import { authLimiter } from '../middlewares/rate-limit';
 import { UserRole } from '@prisma/client';

@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import * as controller from '../controllers/unit.controller';
+import * as controller from '../services/unit/unit.controller';
 import {
   protect,
   requireSuperAdmin,

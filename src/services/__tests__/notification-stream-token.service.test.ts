@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { AuthPayload } from '../../types/auth.type';
+import type { AuthPayload } from '../auth/auth.type';
 import {
   issueNotificationStreamToken,
   verifyNotificationStreamToken,

@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import * as controller from '../controllers/notification.controller';
+import * as controller from '../services/notification/notification.controller';
 import { protect } from '../middlewares/auth';
 
 const router = Router();

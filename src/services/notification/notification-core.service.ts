@@ -20,7 +20,7 @@ import type {
   NotificationKind,
   NotificationListItemResponse,
   PersistedNotificationResult,
-} from '../../types/notification.type';
+} from './notification.type';
 import {
   notificationEmailTransport,
   type EmailDeliveryDraft,

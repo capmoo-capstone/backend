@@ -6,9 +6,9 @@ import {
 import { runtimeConfig } from '../../config/runtime';
 import { nowUtc } from '../../utils/date';
 import { NotFoundError } from '../../utils/errors';
-import { ListNotificationsQueryDto } from '../../schemas/notification.schema';
-import { AuthPayload } from '../../types/auth.type';
-import { NotificationListResponse } from '../../types/notification.type';
+import { ListNotificationsQueryDto } from './notification.schema';
+import { AuthPayload } from '../auth/auth.type';
+import { NotificationListResponse } from './notification.type';
 import {
   publishPendingNotificationOutbox,
   prisma,

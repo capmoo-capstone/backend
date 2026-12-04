@@ -1,6 +1,6 @@
 import { UserRole } from '@prisma/client';
 import { Router } from 'express';
-import * as controller from '../controllers/dashboard.controller';
+import * as controller from '../services/dashboard/dashboard.controller';
 import { requireSupplyRoles } from '../middlewares/auth';
 
 const router = Router();

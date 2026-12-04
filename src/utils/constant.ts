@@ -3,7 +3,7 @@ import {
   ProjectStatus,
   UnitResponsibleType,
 } from '@prisma/client';
-import { ProjectPhaseProgress } from '../types/project.type';
+import { ProjectPhaseProgress } from '../services/project/project.type';
 
 export const PRESIGN_UPLOAD_EXPIRES = 5 * 60; // 5 minutes — client must upload within this window
 export const PRESIGN_DOWNLOAD_EXPIRES = 15 * 60; // 15 minutes — download link stays valid this long

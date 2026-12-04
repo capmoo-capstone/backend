@@ -3,7 +3,7 @@ import {
   NotificationDeliveryStatus,
 } from '@prisma/client';
 import { prisma } from '../../config/prisma';
-import { EmailKind } from '../../types/email-delivery.type';
+import { EmailKind } from './email-delivery.type';
 
 const RESEND_API_URL = 'https://api.resend.com/emails';
 

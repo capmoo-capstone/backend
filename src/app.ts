@@ -6,7 +6,7 @@ import swaggerDocument from '../swagger-output.json';
 import { bangkokDateResponse } from './middlewares/date-response';
 import { errorHandler } from './middlewares/error';
 import apiV1Routes from './routes/index';
-import { receiveResendWebhook } from './controllers/resend-webhook.controller';
+import { receiveResendWebhook } from './services/email/resend-webhook.controller';
 
 const NODE_ENV = process.env.NODE_ENV || 'local';
 const PORT = process.env.PORT || 3000;

@@ -12,8 +12,8 @@ import {
   login,
   loginWithSamlClaims,
   updateDailyEmail,
-} from '../auth.service';
-import type { AuthPayload } from '../../types/auth.type';
+} from '../auth/auth.service';
+import type { AuthPayload } from '../auth/auth.type';
 
 vi.mock('bcrypt', () => ({
   default: {

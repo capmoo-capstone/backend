@@ -9,13 +9,13 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { OPS_DEPT_ID, WORKFLOW_STEP_ORDERS } from '../../utils/constant';
 import { BadRequestError, NotFoundError } from '../../utils/errors';
 import { prismaMock, txMock } from '../../test/prisma-mock';
-import { AuthPayload } from '../../types/auth.type';
+import { AuthPayload } from '../auth/auth.type';
 import {
   createInstallment as createFinanceExportRequest,
   exportInstallments as exportFinanceData,
   getInstallments,
   requestEditInstallment,
-} from '../project-installment.service';
+} from '../project/project-installment.service';
 
 const mockUser = {
   id: 'user-1',

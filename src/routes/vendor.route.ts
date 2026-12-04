@@ -2,10 +2,10 @@ import { Router } from 'express';
 import {
   createVendorSubmission,
   getVendorSubmissions,
-} from '../controllers/submission.controller';
+} from '../services/submission/submission.controller';
 import { protect, requireSupplyAccess } from '../middlewares/auth';
 import { publicWriteLimiter } from '../middlewares/rate-limit';
-import { vendorPresignUpload } from '../controllers/storage.controller';
+import { vendorPresignUpload } from '../services/storage/storage.controller';
 
 const router = Router();
 

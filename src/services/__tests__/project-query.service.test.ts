@@ -16,7 +16,7 @@ import {
   PROC1_UNIT_ID,
   REGISTRATION_DEPT_ID,
 } from '../../utils/constant';
-import { OwnProjectTab } from '../../types/project.type';
+import { OwnProjectTab } from '../project/project.type';
 import { prismaMock, txMock } from '../../test/prisma-mock';
 import {
   getAssignedProjects,
@@ -28,10 +28,10 @@ import {
   getUnassignedProjectsByUnit,
   getWorkload,
   listProjects,
-} from '../project-query.service';
-import { ProjectFilterQuerySchema } from '../../schemas/project.schema';
+} from '../project/project-query.service';
+import { ProjectFilterQuerySchema } from '../project/project.schema';
 
-vi.mock('../storage.service', () => ({
+vi.mock('../storage/storage.service', () => ({
   generatePresignedDownloadUrl: vi.fn(
     async (key: string) => `https://files.test/${key}`
   ),

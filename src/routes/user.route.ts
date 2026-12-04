@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import * as controller from '../controllers/user.controller';
+import * as controller from '../services/user/user.controller';
 import { requireSuperAdmin, requireSupplyRoles } from '../middlewares/auth';
 import { UserRole } from '@prisma/client';
 

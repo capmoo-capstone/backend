@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   CreateRegistrationRequestSchema,
   ListRegistrationRequestsQuerySchema,
-} from '../../schemas/registration.schema';
+} from '../auth/registration.schema';
 import { prismaMock, txMock } from '../../test/prisma-mock';
 import * as NotificationEmailService from '../email/email.service';
 import {
@@ -12,7 +12,7 @@ import {
   createRegistrationRequest,
   listRegistrationRequests,
   rejectRegistrationRequest,
-} from '../registration.service';
+} from '../auth/registration.service';
 
 vi.mock('bcrypt', () => ({
   default: { hash: vi.fn() },

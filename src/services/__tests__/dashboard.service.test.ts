@@ -6,9 +6,9 @@ import {
 } from '@prisma/client';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { OPS_DEPT_ID, REGISTRATION_DEPT_ID } from '../../utils/constant';
-import { IndividualTodoQuerySchema } from '../../schemas/dashboard.schema';
+import { IndividualTodoQuerySchema } from '../dashboard/dashboard.schema';
 import { prismaMock } from '../../test/prisma-mock';
-import { AuthPayload } from '../../types/auth.type';
+import { AuthPayload } from '../auth/auth.type';
 import * as DashboardService from '../dashboard/dashboard.service';
 import {
   getPeriodicSummary,
@@ -17,8 +17,8 @@ import {
 import {
   HomePageResponse,
   OverviewPageResponse,
-} from '../../types/dashboard.type';
-import { OwnProjectTab } from '../../types/project.type';
+} from '../dashboard/dashboard.type';
+import { OwnProjectTab } from '../project/project.type';
 
 const supplyUser: AuthPayload = {
   token: 'token',

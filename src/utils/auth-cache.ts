@@ -1,5 +1,5 @@
 import { LRUCache } from 'lru-cache';
-import { AuthPayload } from '../types/auth.type';
+import { AuthPayload } from '../services/auth/auth.type';
 import { nowUtc } from './date';
 
 type CachedAuthData = Omit<

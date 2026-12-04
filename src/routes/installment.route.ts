@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { UserRole } from '@prisma/client';
-import * as controller from '../controllers/project.controller';
+import * as controller from '../services/project/project.controller';
 import { requireSupplyRoles } from '../middlewares/auth';
 import { requireCapability } from '../middlewares/auth';
 import { Capability } from '../utils/access-policy';

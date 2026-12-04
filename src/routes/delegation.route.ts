@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import * as controller from '../controllers/delegation.controller';
+import * as controller from '../services/delegation/delegation.controller';
 import { requireSupplyAccess, requireSupplyRoles } from '../middlewares/auth';
 import { UserRole } from '@prisma/client';
 

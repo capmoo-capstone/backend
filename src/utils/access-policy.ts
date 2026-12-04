@@ -1,5 +1,5 @@
 import { UserRole } from '@prisma/client';
-import { AuthPayload, AuthRoleDetail } from '../types/auth.type';
+import { AuthPayload, AuthRoleDetail } from '../services/auth/auth.type';
 import { OPS_DEPT_ID, REGISTRATION_DEPT_ID } from './constant';
 import { ForbiddenError } from './errors';
 

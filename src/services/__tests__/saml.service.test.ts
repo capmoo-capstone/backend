@@ -8,7 +8,7 @@ import {
   getSamlMetadata,
   parseIdpMetadata,
   resetSamlClientForTest,
-} from '../saml.service';
+} from '../auth/saml.service';
 
 const idpMetadata = `<?xml version="1.0"?>
 <md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" entityID="liferay-idp">

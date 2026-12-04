@@ -6,7 +6,7 @@ import {
   getOpsStaff,
   getOpsUnits,
   getRepresentatives,
-} from '../settings.service';
+} from '../admin/settings.service';
 
 describe('settings.service', () => {
   it('getOpsUnits shows only the active delegation matching the unit head scope', async () => {

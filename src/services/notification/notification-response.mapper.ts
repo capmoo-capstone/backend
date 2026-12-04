@@ -2,7 +2,7 @@ import { Notification, NotificationCategory } from '@prisma/client';
 import {
   NotificationListItemResponse,
   type NotificationKind,
-} from '../../types/notification.type';
+} from './notification.type';
 
 export const getNotificationKind = (item: {
   category: NotificationCategory;

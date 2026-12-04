@@ -3,7 +3,7 @@ import {
   NotificationDeliveryStatus,
 } from '@prisma/client';
 import { prisma } from '../../config/prisma';
-import { EmailKind } from '../../types/email-delivery.type';
+import { EmailKind } from './email-delivery.type';
 import { activeUserWhere } from '../../utils/active-state';
 import { OPS_DEPT_ID } from '../../utils/constant';
 import { formatBangkokDate } from '../../utils/date';
@@ -15,7 +15,7 @@ import {
   getDailySummaryCountsForRole,
   resolveDailySummaryRole,
 } from './scheduled/daily-summary-email.service';
-import { AuthPayload, AuthRoleDetail } from '../../types/auth.type';
+import { AuthPayload, AuthRoleDetail } from '../auth/auth.type';
 import {
   BusinessEmailContent,
   escapeHtml,

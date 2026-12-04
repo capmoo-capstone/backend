@@ -1,5 +1,5 @@
 import { UserRole } from '@prisma/client';
-import { AuthPayload } from '../types/auth.type';
+import { AuthPayload } from '../services/auth/auth.type';
 import { OPS_DEPT_ID } from './constant';
 import {
   hasSupplyAccess,

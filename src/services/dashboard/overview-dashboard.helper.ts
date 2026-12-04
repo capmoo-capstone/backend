@@ -17,8 +17,8 @@ import {
 import {
   PeriodicSummaryQuery,
   ProcurementOverviewQuery,
-} from '../../schemas/dashboard.schema';
-import { AuthPayload } from '../../types/auth.type';
+} from './dashboard.schema';
+import { AuthPayload } from '../auth/auth.type';
 import {
   DashboardCostSummary,
   DashboardStatusPoint,
@@ -26,7 +26,7 @@ import {
   OverviewPageResponse,
   HomePageResponse,
   DashboardPlanSummary,
-} from '../../types/dashboard.type';
+} from './dashboard.type';
 import {
   DateRange,
   daysBetweenBangkokDates,

@@ -18,13 +18,13 @@ import { NotFoundError } from '../../utils/errors';
 import {
   countBangkokWorkingDays,
   getBangkokWorkingDayHolidayIndex,
-} from '../holiday.service';
+} from '../holiday/holiday.service';
 import {
   UnitGroupQuery,
   UnitGroupStaffPerformanceQuery,
   UnitGroupTopDelayedQuery,
-} from '../../schemas/dashboard.schema';
-import { AuthPayload } from '../../types/auth.type';
+} from './dashboard.schema';
+import { AuthPayload } from '../auth/auth.type';
 import {
   ContractUnitSummaryResponse,
   ProcurementMethodDetailItem,
@@ -36,7 +36,7 @@ import {
   UnitGroupStaffPerformanceRow,
   UnitGroupTopDelayedProjectsResponse,
   WorkloadVsDurationPoint,
-} from '../../types/dashboard.type';
+} from './dashboard.type';
 import {
   getPreviousRange,
   projectRangeWhere,

@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import * as controller from '../controllers/budget-plan.controller';
+import * as controller from '../services/budget-plan/budget-plan.controller';
 import { requireSupplyRoles } from '../middlewares/auth';
 import { UserRole } from '@prisma/client';
 

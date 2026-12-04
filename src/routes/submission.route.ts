@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import * as controller from '../controllers/submission.controller';
+import * as controller from '../services/submission/submission.controller';
 import { requireCapability } from '../middlewares/auth';
 import { Capability } from '../utils/access-policy';
 

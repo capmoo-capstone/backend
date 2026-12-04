@@ -14,7 +14,7 @@ import { txMock } from '../../test/prisma-mock';
 import {
   GetNewContractNumberSchema,
   UpdateProjectSchema,
-} from '../../schemas/project.schema';
+} from '../project/project.schema';
 import {
   cancelContractNumber,
   createManualContractNumber,
@@ -22,7 +22,7 @@ import {
   generateContractNumber,
   importProjects,
   updateProjectData,
-} from '../project-data.service';
+} from '../project/project-data.service';
 
 const user = {
   id: 'user-1',

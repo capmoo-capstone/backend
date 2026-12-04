@@ -1,7 +1,7 @@
 import { UserRole, RegisterType } from '@prisma/client';
 import bcrypt from 'bcrypt';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { CreateUserSchema } from '../../schemas/user.schema';
+import { CreateUserSchema } from '../user/user.schema';
 import { prismaMock, txMock } from '../../test/prisma-mock';
 import {
   addRole,
@@ -12,7 +12,7 @@ import {
   removeRoleById,
   updateSupplyRole,
   updateUserStatus,
-} from '../user.service';
+} from '../user/user.service';
 
 vi.mock('bcrypt', () => ({
   default: { hash: vi.fn() },

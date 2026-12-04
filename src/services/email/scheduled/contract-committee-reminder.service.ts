@@ -8,7 +8,7 @@ import {
   UnitResponsibleType,
 } from '@prisma/client';
 import { prisma } from '../../../config/prisma';
-import { EmailKind } from '../../../types/email-delivery.type';
+import { EmailKind } from '../email-delivery.type';
 import {
   formatBangkokDate,
   nowUtc,
@@ -19,7 +19,7 @@ import {
   buildContractCommitteeReminderEmail,
   notificationEmailTransport,
 } from '../email.service';
-import { rejectCompletedSubmissionForEmailFailure } from '../../submission-email-failure.service';
+import { rejectCompletedSubmissionForEmailFailure } from '../../submission/submission-email-failure.service';
 
 const CONTRACT_COMMITTEE_EMAIL_KEY = 'contract_committee_email';
 const CONTRACT_ENABLE_NOTIFICATION_KEY = 'contract_enable_notification';

@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import * as controller from '../controllers/department.controller';
+import * as controller from '../services/department/department.controller';
 import { protect, requireSuperAdmin } from '../middlewares/auth';
 
 const router = Router();

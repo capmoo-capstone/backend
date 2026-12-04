@@ -8,13 +8,13 @@ import {
   getById as getDepartmentById,
   listDepartments,
   updateDepartment,
-} from '../department.service';
+} from '../department/department.service';
 import {
   deleteBudgetPlan,
   importBudgetPlan,
   listBudgetPlans,
   updateProjectIdPlan,
-} from '../budget-plan.service';
+} from '../budget-plan/budget-plan.service';
 import {
   createUnit,
   getRepresentative,
@@ -22,7 +22,7 @@ import {
   updateRepresentative,
   updateUnit,
   updateUnitUsers,
-} from '../unit.service';
+} from '../unit/unit.service';
 
 const user = {
   id: 'user-1',

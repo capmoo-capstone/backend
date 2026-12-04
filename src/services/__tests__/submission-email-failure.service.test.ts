@@ -9,7 +9,7 @@ import {
 import {
   NEXUS_SYSTEM_SUPER_ADMIN_ID,
   rejectCompletedSubmissionForEmailFailure,
-} from '../submission-email-failure.service';
+} from '../submission/submission-email-failure.service';
 
 vi.mock('../../utils/phase-status', () => ({
   syncProjectPhases: vi.fn().mockResolvedValue(undefined),

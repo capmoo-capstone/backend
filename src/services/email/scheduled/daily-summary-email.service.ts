@@ -6,9 +6,9 @@ import {
   buildOwnProjectRoleTabWhere,
   OwnProjectRole,
   OWN_PROJECT_ACTION_TABS,
-} from '../../project-query-own.helper';
-import { AuthPayload } from '../../../types/auth.type';
-import { OwnProjectTab } from '../../../types/project.type';
+} from '../../project/project-query-own.helper';
+import { AuthPayload } from '../../auth/auth.type';
+import { OwnProjectTab } from '../../project/project.type';
 import { bangkokDayEndUtc, bangkokDayStartUtc } from '../../../utils/date';
 import { projectReadWhere } from '../../../utils/project-scope';
 import {

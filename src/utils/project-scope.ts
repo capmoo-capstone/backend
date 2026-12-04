@@ -1,5 +1,5 @@
 import { Prisma } from '@prisma/client';
-import { AuthPayload } from '../types/auth.type';
+import { AuthPayload } from '../services/auth/auth.type';
 import { getDeptIdsForUser } from './permissions';
 import { ForbiddenError } from './errors';
 import { hasOrganizationWideReadAccess } from './access-policy';

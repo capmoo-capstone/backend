@@ -2,9 +2,9 @@ import { NextFunction, Response } from 'express';
 import jwt from 'jsonwebtoken';
 import { ForbiddenError, UnauthorizedError } from '../utils/errors';
 import { UserRole } from '@prisma/client';
-import { AuthenticatedRequest } from '../types/auth.type';
+import { AuthenticatedRequest } from '../services/auth/auth.type';
 import { prisma } from '../config/prisma';
-import { fetchAndFormatUserDetails } from '../services/auth.service';
+import { fetchAndFormatUserDetails } from '../services/auth/auth.service';
 import { OPS_DEPT_ID } from '../utils/constant';
 import { getUserAuthCache, setUserAuthCache } from '../utils/auth-cache';
 import {

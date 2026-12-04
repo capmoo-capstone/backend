@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import * as controller from '../controllers/holiday.controller';
+import * as controller from '../services/holiday/holiday.controller';
 import { requireRoles } from '../middlewares/auth';
 import { UserRole } from '@prisma/client';
 

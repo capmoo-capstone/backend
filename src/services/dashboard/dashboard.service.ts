@@ -7,8 +7,8 @@ import {
   IndividualDashboardQuery,
   IndividualTodoQuery,
   IndividualTodoTotalQuery,
-} from '../../schemas/dashboard.schema';
-import { AuthPayload } from '../../types/auth.type';
+} from './dashboard.schema';
+import { AuthPayload } from '../auth/auth.type';
 import {
   PeriodicSummaryResponse,
   OverviewPageResponse,
@@ -20,8 +20,8 @@ import {
   UnitGroupTopDelayedProjectsResponse,
   ContractUnitSummaryResponse,
   IndividualDashboardResponse,
-} from '../../types/dashboard.type';
-import { PaginatedProjects } from '../../types/project.type';
+} from './dashboard.type';
+import { PaginatedProjects } from '../project/project.type';
 import * as overviewHelper from './overview-dashboard.helper';
 import * as kpiHelper from './kpi-dashboard.helper';
 import * as individualHelper from './individual-dashboard.helper';

@@ -1,6 +1,6 @@
 import { Prisma, UserRole } from '@prisma/client';
 import { BadRequestError, NotFoundError } from './errors';
-import { RoleMutationParams, UpdateUserRoleResponse } from '../types/user.type';
+import { RoleMutationParams, UpdateUserRoleResponse } from '../services/user/user.type';
 import { OPS_DEPT_ID } from './constant';
 import { nowUtc } from './date';
 import { openDelegationWhere } from './active-state';

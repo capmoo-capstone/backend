@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import * as controller from '../controllers/cron.controller';
+import * as controller from '../services/cron/cron.controller';
 import { protectCron } from '../middlewares/cron-auth';
 
 const router = Router();

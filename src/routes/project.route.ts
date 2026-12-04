@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import * as controller from '../controllers/project.controller';
+import * as controller from '../services/project/project.controller';
 import {
   requireCapability,
   requireSupplyAccess,

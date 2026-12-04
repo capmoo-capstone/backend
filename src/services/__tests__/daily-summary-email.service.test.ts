@@ -5,7 +5,7 @@ import {
 } from '@prisma/client';
 import { beforeEach, describe, expect, it } from 'vitest';
 import { prismaMock, resetPrismaMock } from '../../test/prisma-mock';
-import type { AuthPayload } from '../../types/auth.type';
+import type { AuthPayload } from '../auth/auth.type';
 import {
   buildDailySummaryAudienceText,
   buildDailySummaryEmailContent,

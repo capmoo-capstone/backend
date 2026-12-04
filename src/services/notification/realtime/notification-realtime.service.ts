@@ -1,7 +1,7 @@
 import { Response } from 'express';
 import { runtimeConfig } from '../../../config/runtime';
 import { getRedisPublisher, getRedisSubscriber } from '../../../config/redis';
-import { NotificationListItemResponse } from '../../../types/notification.type';
+import { NotificationListItemResponse } from '../notification.type';
 
 export interface NotificationRealtimeEvent {
   type: 'notification.created' | 'notification.updated';

@@ -5,7 +5,7 @@ import {
 } from '@prisma/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { prismaMock, resetPrismaMock } from '../../test/prisma-mock';
-import { EmailKind } from '../../types/email-delivery.type';
+import { EmailKind } from '../email/email-delivery.type';
 import { sendTrackedEmail } from '../email/email-delivery.service';
 import {
   buildContractCommitteeReminderEmail,

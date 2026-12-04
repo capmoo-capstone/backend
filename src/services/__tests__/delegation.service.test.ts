@@ -8,10 +8,10 @@ import {
   cancelDelegation,
   getActiveDelegation,
   getById,
-} from '../delegation.service';
-import { getById as getUserById } from '../user.service';
+} from '../delegation/delegation.service';
+import { getById as getUserById } from '../user/user.service';
 
-vi.mock('../user.service', () => ({
+vi.mock('../user/user.service', () => ({
   getById: vi.fn().mockResolvedValue({ id: 'user-1' }),
 }));
 

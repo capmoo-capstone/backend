@@ -1,6 +1,6 @@
 import jwt from 'jsonwebtoken';
 import { UnauthorizedError } from '../../../utils/errors';
-import type { AuthPayload } from '../../../types/auth.type';
+import type { AuthPayload } from '../../auth/auth.type';
 import { runtimeConfig } from '../../../config/runtime';
 
 const STREAM_TOKEN_AUDIENCE = 'notification-stream';

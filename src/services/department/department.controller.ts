@@ -1,0 +1,50 @@
+import { Request, Response } from 'express';
+import {
+  CreateDepartmentSchema,
+  ListDepartmentsQuerySchema,
+  UpdateDepartmentSchema,
+} from './department.schema';
+import * as DepartmentService from './department.service';
+
+export const getAll = async (req: Request, res: Response) => {
+  // #swagger.tags = ['Department']
+  const query = ListDepartmentsQuerySchema.parse(req.query);
+  const data = await DepartmentService.listDepartments(query);
+  res.status(200).json(data);
+};
+
+export const getById = async (req: Request, res: Response) => {
+  // #swagger.tags = ['Department']
+  // #swagger.security = [{ bearerAuth: [] }]
+  const id = req.params.id as string;
+  const department = await DepartmentService.getById(id);
+  res.status(200).json(department);
+};
+
+export const createDepartment = async (req: Request, res: Response) => {
+  // #swagger.tags = ['Department']
+  // #swagger.security = [{ bearerAuth: [] }]
+  // #swagger.requestBody = { schema: { $ref: '#/definitions/CreateDepartmentDto' } }
+  const validatedData = CreateDepartmentSchema.parse(req.body);
+  const department = await DepartmentService.createDepartment(validatedData);
+  res.status(201).json(department);
+};
+
+export const updateDepartment = async (req: Request, res: Response) => {
+  // #swagger.tags = ['Department']
+  // #swagger.security = [{ bearerAuth: [] }]
+  // #swagger.requestBody = { schema: { $ref: '#/definitions/UpdateDepartmentDto' } }
+  const id = req.params.id as string;
+  const validatedData = UpdateDepartmentSchema.parse({ ...req.body, id });
+  const updatedDepartment =
+    await DepartmentService.updateDepartment(validatedData);
+  res.status(200).json(updatedDepartment);
+};
+
+export const removeDepartment = async (req: Request, res: Response) => {
+  // #swagger.tags = ['Department']
+  // #swagger.security = [{ bearerAuth: [] }]
+  const id = req.params.id as string;
+  await DepartmentService.deleteDepartment(id);
+  res.status(204).send();
+};

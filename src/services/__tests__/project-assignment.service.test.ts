@@ -14,7 +14,7 @@ import {
   changeAssignee,
   claimProject,
   returnProject,
-} from '../project-assignment.service';
+} from '../project/project-assignment.service';
 
 vi.mock('../../utils/phase-status', () => ({
   syncProjectPhases: vi.fn().mockResolvedValue({ id: 'project-1' }),

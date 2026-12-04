@@ -13,8 +13,8 @@ import {
   nowUtc,
   toBangkokParts,
 } from '../../utils/date';
-import { AuthPayload } from '../../types/auth.type';
-import { DashboardMetricComparison } from '../../types/dashboard.type';
+import { AuthPayload } from '../auth/auth.type';
+import { DashboardMetricComparison } from './dashboard.type';
 import { DAY_MS, DEFAULT_FISCAL_YEAR_OFFSET } from '../../utils/constant';
 
 export type DateRange = {

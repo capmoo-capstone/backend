@@ -1,7 +1,7 @@
 import { NotificationDeliveryStatus } from '@prisma/client';
 import { prisma } from '../../config/prisma';
 import { publishPersistedNotifications } from '../notification/notification.service';
-import { rejectCompletedSubmissionForEmailFailureInTransaction } from '../submission-email-failure.service';
+import { rejectCompletedSubmissionForEmailFailureInTransaction } from '../submission/submission-email-failure.service';
 
 const EVENT_STATUS = {
   'email.sent': NotificationDeliveryStatus.SENT,

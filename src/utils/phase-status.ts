@@ -4,7 +4,7 @@ import {
   SubmissionStatus,
   UnitResponsibleType,
 } from '@prisma/client';
-import { PhaseEntry, ProjectPhaseProgress } from '../types/project.type';
+import { PhaseEntry, ProjectPhaseProgress } from '../services/project/project.type';
 import { WORKFLOW_STEP_ORDERS } from './constant';
 
 type LatestByStep = Map<number, SubmissionStatus>;

@@ -12,7 +12,7 @@ import {
   deleteHoliday,
   listHolidays,
   updateHoliday,
-} from '../holiday.service';
+} from '../holiday/holiday.service';
 
 describe('holiday.service – listHolidays', () => {
   it('returns all holidays when no year is given', async () => {
