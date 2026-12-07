@@ -19,8 +19,8 @@ vi.mock('../services/queue/notification.queue', () => ({
   startNotificationWorker,
 }));
 
-vi.mock('../services/cron/cron-task.service', () => ({
-  runScheduledCronTask: vi.fn(),
+vi.mock('../services/cron/cron.service', () => ({
+  processQueuedCronJob: vi.fn(),
 }));
 
 vi.mock('../services/queue/email.queue', () => ({

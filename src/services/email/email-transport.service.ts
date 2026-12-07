@@ -95,7 +95,7 @@ const isUniqueConstraintError = (error: unknown) =>
     (error as { code?: string }).code === 'P2002'
   );
 
-const reserveDelivery = async (
+const prepareDeliveryRecord = async (
   input: TrackedEmailInput,
   recipient: string
 ): Promise<ReservedDelivery> => {
@@ -209,7 +209,7 @@ export const sendTrackedEmail = async (
   input: TrackedEmailInput
 ): Promise<TrackedEmailResult> => {
   const recipient = input.recipient.trim();
-  const pending = await reserveDelivery(input, recipient);
+  const pending = await prepareDeliveryRecord(input, recipient);
 
   if (!pending.reserved) {
     return {

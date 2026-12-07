@@ -1,9 +1,6 @@
 import { runtimeConfig } from '../../config/runtime';
-import {
-  createBullQueue,
-  createBullWorker,
-  QueueInstance,
-} from '../../config/bullmq';
+import { defineQueue } from './queue-factory';
+import { onceJobOptions, repeatJobOptions } from './queue-factory.util';
 
 export type NotificationQueueJob =
   | { kind: 'outbox-flush' }
@@ -11,68 +8,47 @@ export type NotificationQueueJob =
 
 export const NOTIFICATION_QUEUE_NAME = 'notifications';
 
-let notificationQueue: QueueInstance<NotificationQueueJob> | null = null;
+const notificationQueue = defineQueue<NotificationQueueJob>(
+  NOTIFICATION_QUEUE_NAME
+);
 
-export const getNotificationQueue = () => {
-  notificationQueue ??= createBullQueue<NotificationQueueJob>(
-    NOTIFICATION_QUEUE_NAME
-  );
-  return notificationQueue;
-};
+export const getNotificationQueue = notificationQueue.getQueue;
+export const startNotificationWorker = notificationQueue.startWorker;
 
-export const enqueueNotificationOutboxFlush = async () => {
-  const queue = getNotificationQueue();
-  if (!queue) return null;
-
-  return queue.add(
+export const enqueueNotificationOutboxFlush = async () =>
+  getNotificationQueue()?.add(
     'outbox-flush',
     { kind: 'outbox-flush' },
-    {
-      jobId: 'notification-outbox-flush',
-      removeOnComplete: 1000,
-    }
-  );
-};
+    onceJobOptions('notification-outbox-flush')
+  ) ?? null;
 
-export const enqueueNotificationCleanup = async () => {
-  const queue = getNotificationQueue();
-  if (!queue) return null;
-
-  return queue.add(
+export const enqueueNotificationCleanup = async () =>
+  getNotificationQueue()?.add(
     'cleanup',
     { kind: 'cleanup' },
-    {
-      jobId: 'notification-cleanup-once',
-      removeOnComplete: 1000,
-    }
-  );
-};
-
-export const startNotificationWorker = (
-  processor: (job: NotificationQueueJob) => Promise<void>
-) =>
-  createBullWorker<NotificationQueueJob>(
-    NOTIFICATION_QUEUE_NAME,
-    async (job) => {
-      await processor(job.data);
-    }
-  );
+    onceJobOptions('notification-cleanup-once')
+  ) ?? null;
 
 export const registerNotificationQueueSchedules = async () => {
   const queue = getNotificationQueue();
   if (!queue) return [];
 
-  await queue.add('outbox-flush', { kind: 'outbox-flush' }, {
-    jobId: 'notification-outbox-flush-repeat',
-    repeat: { every: runtimeConfig.outboxWorkerRepeatMs },
-    removeOnComplete: 1000,
-  } as Record<string, unknown>);
-
-  await queue.add('cleanup', { kind: 'cleanup' }, {
-    jobId: 'notification-cleanup-repeat',
-    repeat: { every: runtimeConfig.notificationCleanupRepeatMs },
-    removeOnComplete: 1000,
-  } as Record<string, unknown>);
+  await queue.add(
+    'outbox-flush',
+    { kind: 'outbox-flush' },
+    repeatJobOptions(
+      'notification-outbox-flush-repeat',
+      runtimeConfig.outboxWorkerRepeatMs
+    )
+  );
+  await queue.add(
+    'cleanup',
+    { kind: 'cleanup' },
+    repeatJobOptions(
+      'notification-cleanup-repeat',
+      runtimeConfig.notificationCleanupRepeatMs
+    )
+  );
 
   return ['outbox-flush', 'cleanup'];
 };

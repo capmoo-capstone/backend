@@ -1,18 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-const { runWithCronLock, triggerScheduledCronTask } = vi.hoisted(() => ({
-  runWithCronLock: vi.fn(),
-  triggerScheduledCronTask: vi.fn(),
-}));
+const { triggerCron } = vi.hoisted(() => ({ triggerCron: vi.fn() }));
 
-vi.mock('../services/cron/cron-lock.service', () => ({ runWithCronLock }));
-vi.mock('../services/cron/cron-task.service', () => ({
-  triggerScheduledCronTask,
-}));
+vi.mock('../services/cron/cron-scheduler', () => ({ triggerCron }));
 
 import {
-  sendContractCommitteeReminderEmail,
-  sendDailySummaryEmail,
+  triggerContractCommitteeReminderCron,
+  triggerDailySummaryCron,
 } from '../services/cron/cron.controller';
 
 const response = () => {
@@ -22,11 +16,7 @@ const response = () => {
 
 beforeEach(() => {
   vi.clearAllMocks();
-  runWithCronLock.mockImplementation(async (_job, task) => ({
-    acquired: true,
-    value: await task(),
-  }));
-  triggerScheduledCronTask.mockImplementation(async ({ kind }) => ({
+  triggerCron.mockImplementation(async (kind: string) => ({
     message: `${kind} job enqueued`,
     queued: true,
     skipped: false,
@@ -34,27 +24,30 @@ beforeEach(() => {
 });
 
 describe('cron controller', () => {
-  it('reports an active lock as a successful skip', async () => {
-    runWithCronLock.mockResolvedValue({ acquired: false });
+  it('reports an already queued job as a successful skip', async () => {
+    triggerCron.mockResolvedValue({
+      message: 'daily-summary-email already queued for this schedule window',
+      queued: false,
+      skipped: true,
+    });
     const res = response();
 
-    await sendDailySummaryEmail({} as any, res as any);
+    await triggerDailySummaryCron({} as any, res as any);
 
-    expect(triggerScheduledCronTask).not.toHaveBeenCalled();
+    expect(res.status).toHaveBeenCalledWith(200);
     expect(res.json).toHaveBeenCalledWith({
       status: 'success',
-      message: 'daily-summary-email is already being queued',
+      message: 'daily-summary-email already queued for this schedule window',
+      queued: false,
       skipped: true,
     });
   });
 
   it('enqueues the daily summary work', async () => {
     const res = response();
-    await sendDailySummaryEmail({} as any, res as any);
+    await triggerDailySummaryCron({} as any, res as any);
 
-    expect(triggerScheduledCronTask).toHaveBeenCalledWith({
-      kind: 'daily-summary-email',
-    });
+    expect(triggerCron).toHaveBeenCalledWith('daily-summary-email');
     expect(res.json).toHaveBeenCalledWith({
       status: 'success',
       message: 'daily-summary-email job enqueued',
@@ -65,10 +58,26 @@ describe('cron controller', () => {
 
   it('enqueues the committee reminder work', async () => {
     const res = response();
-    await sendContractCommitteeReminderEmail({} as any, res as any);
+    await triggerContractCommitteeReminderCron({} as any, res as any);
 
-    expect(triggerScheduledCronTask).toHaveBeenCalledWith({
-      kind: 'contract-committee-reminders',
+    expect(triggerCron).toHaveBeenCalledWith('contract-committee-reminders');
+  });
+
+  it('reports direct-mode results with the direct flag', async () => {
+    triggerCron.mockResolvedValue({
+      message: 'daily-summary-email completed',
+      skipped: false,
+      direct: true,
+    });
+    const res = response();
+
+    await triggerDailySummaryCron({} as any, res as any);
+
+    expect(res.json).toHaveBeenCalledWith({
+      status: 'success',
+      message: 'daily-summary-email completed',
+      direct: true,
+      skipped: false,
     });
   });
 });

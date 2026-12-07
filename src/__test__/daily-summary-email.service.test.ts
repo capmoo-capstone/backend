@@ -6,13 +6,13 @@ import {
 import { beforeEach, describe, expect, it } from 'vitest';
 import { prismaMock, resetPrismaMock } from '../test/prisma-mock';
 import type { AuthPayload } from '../services/auth/auth.type';
+import { getDailySummaryCountsForRole } from '../services/email/scheduled/daily-summary/daily-summary.repository';
 import {
   buildDailySummaryAudienceText,
   buildDailySummaryEmailContent,
   formatThaiBuddhistDate,
-  getDailySummaryCountsForRole,
   resolveDailySummaryRole,
-} from '../services/email/scheduled/daily-summary-email.service';
+} from '../services/email/scheduled/daily-summary/daily-summary.util';
 
 const OPS_DEPT_ID = 'DEPT-SUP-OPS';
 const REPORT_DATE = new Date('2026-08-29T03:00:00.000Z');

@@ -12,3 +12,14 @@ describe('scheduled email queue', () => {
     );
   });
 });
+
+describe('scheduled job options', () => {
+  it('retains completed jobs for a day so jobId dedupe survives busy queues', async () => {
+    const { scheduledJobOptions } =
+      await import('../services/queue/queue-factory.util');
+    expect(scheduledJobOptions('id').removeOnComplete).toEqual({
+      age: 86400,
+      count: 1000,
+    });
+  });
+});

@@ -7,6 +7,7 @@ export type QueueInstance<T> = {
     data: T,
     options?: Record<string, unknown>
   ): Promise<unknown>;
+  getJob?(id: string): Promise<unknown>;
   close(): Promise<void>;
 };
 

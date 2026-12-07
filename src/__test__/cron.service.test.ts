@@ -15,14 +15,14 @@ const { runtimeConfig } = vi.hoisted(() => ({
 }));
 
 vi.mock('../config/runtime', () => ({ runtimeConfig }));
-vi.mock('../services/email/scheduled/contract-committee-reminder.service', () => ({
+vi.mock('../services/email/scheduled/contract-committee-reminder/contract-committee-reminder.service', () => ({
   sendContractCommitteeReminders,
 }));
 vi.mock('../services/email/email.service', () => ({
   sendDailySummaryEmailsToOptedInUsers,
 }));
 
-import { runDirectCronTask } from '../services/cron/direct-cron.service';
+import { executeCronJobDirect } from '../services/cron/cron.service';
 
 describe('direct cron execution', () => {
   beforeEach(() => {
@@ -33,7 +33,7 @@ describe('direct cron execution', () => {
   });
 
   it('passes the normalized allow-list to committee reminders', async () => {
-    await runDirectCronTask('contract-committee-reminders');
+    await executeCronJobDirect('contract-committee-reminders');
 
     expect(sendContractCommitteeReminders).toHaveBeenCalledWith({
       allowedEmails: new Set(['allowed@example.com']),
@@ -43,7 +43,7 @@ describe('direct cron execution', () => {
   it('skips email jobs when the allow-list is empty', async () => {
     runtimeConfig.cronEmailAllowlist = new Set();
 
-    await expect(runDirectCronTask('daily-summary-email')).resolves.toEqual({
+    await expect(executeCronJobDirect('daily-summary-email')).resolves.toEqual({
       message:
         'daily-summary-email skipped because CRON_EMAIL_ALLOWLIST is empty',
       skipped: true,
@@ -57,7 +57,7 @@ describe('direct cron execution', () => {
     );
 
     await expect(
-      runDirectCronTask('contract-committee-reminders')
+      executeCronJobDirect('contract-committee-reminders')
     ).rejects.toMatchObject({
       message: 'Cron execution failed',
       statusCode: 503,

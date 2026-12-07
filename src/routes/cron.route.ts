@@ -7,12 +7,12 @@ const router = Router();
 router.get(
   '/send-daily-summary-email',
   protectCron,
-  controller.sendDailySummaryEmail
+  controller.triggerDailySummaryCron
 );
 router.get(
   '/send-contract-committee-reminders',
   protectCron,
-  controller.sendContractCommitteeReminderEmail
+  controller.triggerContractCommitteeReminderCron
 );
 
 export default router;

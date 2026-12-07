@@ -7,6 +7,11 @@ import type {
   PersistedNotificationResult,
 } from './notification.type';
 import { mapNotificationRecord } from './notification-mapper';
+import {
+  buildClaimableOutboxWhere,
+  toErrorMessage,
+  toNotificationPayloadJson,
+} from './notification-outbox.util';
 import { publishNotificationRealtimeEvent } from './realtime/sse.service';
 
 type NotificationRealtimeEventType =
@@ -14,20 +19,6 @@ type NotificationRealtimeEventType =
   | 'notification.updated';
 
 type PrismaClientLike = typeof prisma;
-
-const claimableOutboxStatuses: NotificationOutboxStatus[] = [
-  NotificationOutboxStatus.PENDING,
-  NotificationOutboxStatus.FAILED,
-];
-
-const toErrorMessage = (error: unknown) =>
-  error instanceof Error
-    ? error.message
-    : 'Unknown notification publish failure';
-
-const toNotificationPayloadJson = (
-  value: NotificationListItemResponse
-): Prisma.InputJsonValue => value as unknown as Prisma.InputJsonValue;
 
 export const queueNotificationOutboxEvent = async (
   db: Pick<Prisma.TransactionClient, 'notificationOutbox'>,
@@ -63,7 +54,7 @@ const loadNotificationOutboxRows = async (
   const limit = options?.limit ?? 100;
   const rows = await db.notificationOutbox.findMany({
     where: {
-      status: { in: claimableOutboxStatuses },
+      ...buildClaimableOutboxWhere(nowUtc()),
       ...(options?.notificationIds?.length
         ? {
             notification_id: {
@@ -101,9 +92,7 @@ const claimNotificationOutboxRow = async (
   const claimed = await db.notificationOutbox.updateMany({
     where: {
       id,
-      status: {
-        in: claimableOutboxStatuses,
-      },
+      ...buildClaimableOutboxWhere(now),
     },
     data: {
       status: NotificationOutboxStatus.PROCESSING,
@@ -146,6 +135,26 @@ const markNotificationOutboxFailed = async (
   });
 };
 
+const publishOutboxRow = async (
+  row: Awaited<ReturnType<typeof loadNotificationOutboxRows>>[number]
+) => {
+  const claimed = await claimNotificationOutboxRow(prisma, row.id);
+  if (!claimed) {
+    return;
+  }
+
+  try {
+    await publishNotificationRealtimeEvent(row.user_id, {
+      type: row.event_type,
+      notification: row.payload,
+      unread_count: row.unread_count,
+    });
+    await markNotificationOutboxPublished(prisma, row.id);
+  } catch (error) {
+    await markNotificationOutboxFailed(prisma, row.id, toErrorMessage(error));
+  }
+};
+
 export const publishPersistedNotifications = async (
   persistedNotifications: PersistedNotificationResult[]
 ) => {
@@ -165,20 +174,6 @@ export const publishPendingNotificationOutbox = async (options?: {
   const rows = await loadNotificationOutboxRows(prisma, options);
 
   for (const row of rows) {
-    const claimed = await claimNotificationOutboxRow(prisma, row.id);
-    if (!claimed) {
-      continue;
-    }
-
-    try {
-      await publishNotificationRealtimeEvent(row.user_id, {
-        type: row.event_type,
-        notification: row.payload as NotificationListItemResponse,
-        unread_count: row.unread_count,
-      });
-      await markNotificationOutboxPublished(prisma, row.id);
-    } catch (error) {
-      await markNotificationOutboxFailed(prisma, row.id, toErrorMessage(error));
-    }
+    await publishOutboxRow(row);
   }
 };

@@ -1,60 +1,19 @@
 import { Request, Response } from 'express';
-import { runtimeConfig } from '../../config/runtime';
-import { runWithCronLock } from './cron-lock.service';
-import { triggerScheduledCronTask } from './cron-task.service';
-import { DirectCronJob, runDirectCronTask } from './direct-cron.service';
+import { CronJobKind } from './cron-jobs';
+import { toCronResponseBody } from './cron-jobs.util';
+import { triggerCron } from './cron-scheduler';
 
-const sendCronResponse = async (
-  job: DirectCronJob,
-  queueTask: () => Promise<{
-    message: string;
-    queued?: boolean;
-    skipped?: boolean;
-  }>,
-  res: Response
-) => {
+const sendCronResponse = async (kind: CronJobKind, res: Response) => {
   // #swagger.tags = ['Cron']
   // #swagger.security = [{ bearerAuth: [] }]
-  if (runtimeConfig.cronExecutionMode === 'direct') {
-    const result = await runDirectCronTask(job);
-    return res.status(200).json({
-      status: 'success',
-      message: result.message,
-      direct: true,
-      skipped: result.skipped,
-    });
-  }
-
-  const lock = await runWithCronLock(job, queueTask);
-  if (!lock.acquired) {
-    return res.status(200).json({
-      status: 'success',
-      message: `${job} is already being queued`,
-      skipped: true,
-    });
-  }
-
-  return res.status(200).json({
-    status: 'success',
-    message: lock.value.message,
-    queued: lock.value.queued ?? true,
-    skipped: lock.value.skipped ?? false,
-  });
+  const result = await triggerCron(kind);
+  return res.status(200).json(toCronResponseBody(result));
 };
 
-export const sendDailySummaryEmail = async (_req: Request, res: Response) =>
-  sendCronResponse(
-    'daily-summary-email',
-    () => triggerScheduledCronTask({ kind: 'daily-summary-email' }),
-    res
-  );
+export const triggerDailySummaryCron = async (_req: Request, res: Response) =>
+  sendCronResponse('daily-summary-email', res);
 
-export const sendContractCommitteeReminderEmail = async (
+export const triggerContractCommitteeReminderCron = async (
   _req: Request,
   res: Response
-) =>
-  sendCronResponse(
-    'contract-committee-reminders',
-    () => triggerScheduledCronTask({ kind: 'contract-committee-reminders' }),
-    res
-  );
+) => sendCronResponse('contract-committee-reminders', res);

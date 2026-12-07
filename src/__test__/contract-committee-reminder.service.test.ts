@@ -6,7 +6,7 @@ import {
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { prismaMock, txMock } from '../test/prisma-mock';
 import { notificationEmailTransport } from '../services/email/email.service';
-import { sendContractCommitteeReminders } from '../services/email/scheduled/contract-committee-reminder.service';
+import { sendContractCommitteeReminders } from '../services/email/scheduled/contract-committee-reminder/contract-committee-reminder.service';
 import { rejectCompletedSubmissionForEmailFailure } from '../services/submission/submission-email-failure.service';
 
 vi.mock('../services/submission/submission-email-failure.service', () => ({

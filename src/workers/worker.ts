@@ -11,7 +11,7 @@ import {
   EMAIL_QUEUE_NAME,
   startEmailWorker,
 } from '../services/queue/email.queue';
-import { runScheduledCronTask } from '../services/cron/cron-task.service';
+import { processQueuedCronJob } from '../services/cron/cron.service';
 import {
   assertRedisConfigured,
   WorkerInstance,
@@ -62,7 +62,7 @@ const run = async () => {
   //   - daily-summary-email         : send daily digest emails
   //   - contract-committee-reminders: send committee deadline reminder emails
   const emailWorker = startEmailWorker(async (job) => {
-    await runScheduledCronTask(job);
+    await processQueuedCronJob(job);
   });
 
   if (!notificationWorker || !emailWorker) {

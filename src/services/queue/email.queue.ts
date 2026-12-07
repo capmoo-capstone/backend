@@ -1,52 +1,42 @@
-import {
-  createBullQueue,
-  createBullWorker,
-  QueueInstance,
-} from '../../config/bullmq';
 import { ServiceUnavailableError } from '../../utils/errors';
+import type { CronJobKind } from '../cron/cron-jobs';
+import { getScheduleWindow, scheduledEmailJobId } from './email.queue.util';
+import { defineQueue } from './queue-factory';
+import { scheduledJobOptions } from './queue-factory.util';
 
-export type ScheduledEmailJob =
-  | { kind: 'daily-summary-email' }
-  | { kind: 'contract-committee-reminders' };
+export type ScheduledEmailJob = { kind: CronJobKind };
 
 export const EMAIL_QUEUE_NAME = 'emails';
 
-let emailQueue: QueueInstance<ScheduledEmailJob> | null = null;
+const emailQueue = defineQueue<ScheduledEmailJob>(EMAIL_QUEUE_NAME);
 
-export const getScheduleWindow = (now = new Date()) =>
-  now.toISOString().slice(0, 10);
+export const getEmailQueue = emailQueue.getQueue;
+export const startEmailWorker = emailQueue.startWorker;
+export { getScheduleWindow, scheduledEmailJobId };
 
-export const scheduledEmailJobId = (
+const requireEmailQueue = () => {
+  const queue = getEmailQueue();
+  if (!queue) {
+    throw new ServiceUnavailableError('Email queue is unavailable');
+  }
+  return queue;
+};
+
+export const isScheduledEmailQueued = async (
   job: ScheduledEmailJob,
   window = getScheduleWindow()
-) => `scheduled-${job.kind}-${window}`;
-
-export const getEmailQueue = () => {
-  emailQueue ??= createBullQueue<ScheduledEmailJob>(EMAIL_QUEUE_NAME);
-  return emailQueue;
+) => {
+  const queue = requireEmailQueue();
+  if (!queue.getJob) return false;
+  return Boolean(await queue.getJob(scheduledEmailJobId(job, window)));
 };
 
 export const enqueueScheduledEmail = async (
   job: ScheduledEmailJob,
   window = getScheduleWindow()
-) => {
-  const queue = getEmailQueue();
-  if (!queue) {
-    throw new ServiceUnavailableError('Email queue is unavailable');
-  }
-
-  return queue.add(job.kind, job, {
-    jobId: scheduledEmailJobId(job, window),
-    attempts: 3,
-    backoff: { type: 'exponential', delay: 5_000 },
-    removeOnComplete: 1000,
-    removeOnFail: 1000,
-  });
-};
-
-export const startEmailWorker = (
-  processor: (job: ScheduledEmailJob) => Promise<void>
 ) =>
-  createBullWorker<ScheduledEmailJob>(EMAIL_QUEUE_NAME, async (job) =>
-    processor(job.data)
+  requireEmailQueue().add(
+    job.kind,
+    job,
+    scheduledJobOptions(scheduledEmailJobId(job, window))
   );

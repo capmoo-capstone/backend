@@ -47,6 +47,19 @@ const expectBusinessFooter = (payload: { text: string; html?: string }) => {
   );
 };
 
+// Daily summaries reserve a delivery row before sending.
+const reserveDailySummaryDelivery = () => {
+  prismaMock.notificationDelivery.create.mockResolvedValue({
+    id: 'delivery-1',
+  });
+  prismaMock.notificationDelivery.update.mockResolvedValue({
+    id: 'delivery-1',
+    status: 'PENDING',
+    provider_message_id: null,
+    sent_at: null,
+  });
+};
+
 describe('notification-email.service', () => {
   const originalApiKey = process.env.RESEND_API_KEY;
   const originalFrom = process.env.RESEND_FROM;
@@ -302,6 +315,7 @@ describe('notification-email.service', () => {
     const reportDate = new Date('2026-08-29T03:00:00.000Z');
     const fetchMock = vi.fn().mockResolvedValue({ ok: true });
     vi.stubGlobal('fetch', fetchMock);
+    reserveDailySummaryDelivery();
     prismaMock.user.findMany.mockResolvedValue([
       {
         id: 'user-1',
@@ -449,6 +463,7 @@ describe('notification-email.service', () => {
     async (role) => {
       const fetchMock = vi.fn().mockResolvedValue({ ok: true });
       vi.stubGlobal('fetch', fetchMock);
+    reserveDailySummaryDelivery();
       prismaMock.user.findMany.mockResolvedValue([
         {
           id: 'super-admin-1',
@@ -492,6 +507,7 @@ describe('notification-email.service', () => {
   it('filters daily summaries to a normalized direct-mode allow-list', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true });
     vi.stubGlobal('fetch', fetchMock);
+    reserveDailySummaryDelivery();
     prismaMock.user.findMany.mockResolvedValue([
       {
         id: 'super-admin-1',
@@ -535,6 +551,7 @@ describe('notification-email.service', () => {
   it('does not deliver daily summaries when no recipient is allow-listed', async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true });
     vi.stubGlobal('fetch', fetchMock);
+    reserveDailySummaryDelivery();
     prismaMock.user.findMany.mockResolvedValue([
       {
         id: 'super-admin-1',
